@@ -3,7 +3,7 @@
 return [
     'ai_publication_note' => 'Bu yazı, proje kaynakları incelenerek AI destekli yayın akışıyla hazırlandı.',
     'employment_role' => 'Yazılım Geliştirici',
-    'personal' => 'Yazılım ve Yapay Zekâ Geliştiricisi · Kurucu ortak',
+    'personal' => 'Software & AI Developer · Kurucu ortak',
     'intro' => 'Merhaba, ben Timurhan. Yazılım ürünleri ve yapay zekâ sistemleri geliştiriyorum.',
     'currently' => 'Şu anda',
     'based' => 'İstanbul, Türkiye',
@@ -196,7 +196,7 @@ return [
     'writing_empty' => 'Henüz yayınlanmış bir yazı yok.',
     'writing_empty_link' => 'Case study\'lere göz at',
     'breadcrumb' => 'Sayfa yolu',
-    'llms_intro' => 'Timurhan Kaya, İstanbul’da çalışan bir yazılım ve yapay zekâ geliştiricisi. Monafy’nin kurucu ortağı olarak ürün mimarisi ve geliştirme üzerinde çalışıyor.',
+    'llms_intro' => 'Timurhan Kaya, İstanbul’da çalışan bir Software & AI Developer. Mona Agency’nin kurucu ortağı olarak Monafy’nin ürün mimarisi ve geliştirmesi üzerinde çalışıyor.',
     'llms_writing' => 'Yazılar',
     'llms_cases' => 'Case study',
     'llms_projects' => 'Projeler',

@@ -14,6 +14,9 @@ final class Seo
      */
     private const SUPPORTED_LOCALES = ['en', 'tr'];
 
+    /** The owner's title, kept in English on both locales. */
+    public const JOB_TITLE = 'Software & AI Developer';
+
     /**
      * @return list<string>
      */
@@ -46,13 +49,7 @@ final class Seo
 
     public static function defaultTitle(?string $locale = null): string
     {
-        $resolvedLocale = in_array($locale, self::SUPPORTED_LOCALES, true)
-            ? $locale
-            : self::currentLocale();
-
-        return $resolvedLocale === 'tr'
-            ? self::siteName().' — Yazılım ve Yapay Zekâ Geliştiricisi'
-            : self::siteName().' — Software & AI Developer';
+        return self::siteName().' — '.self::JOB_TITLE;
     }
 
     public static function defaultDescription(?string $locale = null): string
@@ -62,8 +59,8 @@ final class Seo
             : self::currentLocale();
 
         return $resolvedLocale === 'tr'
-            ? 'Timurhan Kaya, İstanbul’da yazılım ve yapay zekâ geliştiricisi, Monafy’nin kurucu ortağı. Projeler, teknik yazılar ve vaka incelemeleri.'
-            : 'Timurhan Kaya, software and AI developer in Istanbul and a co-founder of Monafy. Projects, technical articles and case studies.';
+            ? 'Timurhan Kaya, İstanbul’da '.self::JOB_TITLE.', Monafy’yi geliştiren Mona Agency’nin kurucu ortağı. Projeler, teknik yazılar ve vaka incelemeleri.'
+            : 'Timurhan Kaya, '.self::JOB_TITLE.' in Istanbul and co-founder of Mona Agency, the agency behind Monafy. Projects, technical articles and case studies.';
     }
 
     /**

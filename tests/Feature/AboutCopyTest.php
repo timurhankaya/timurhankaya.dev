@@ -17,11 +17,11 @@ it('describes current work and Monafy without a hobby paragraph', function () {
     $trAbout = Str::betweenFirst($tr, '<div class="brand-about-copy">', '<div id="skills"');
     $enAbout = Str::betweenFirst($en, '<div class="brand-about-copy">', '<div id="skills"');
 
-    expect($trAbout)->toContain('Monafy’nin kurucu ortağı olarak Türkiye ve ABD borsalarına yönelik yapay zekâ destekli araştırma araçlarının mimarisini tasarlıyor ve geliştirme sürecini yönetiyorum.')
+    expect($trAbout)->toContain('Mona Agency’nin kurucu ortağı olarak ajansın ürünü Monafy’de Türkiye ve ABD borsalarına yönelik yapay zekâ destekli araştırma araçlarının mimarisini tasarlıyor ve geliştirme sürecini yönetiyorum.')
         ->not->toContain('%0,01')->not->toContain('Cloudflare')
         ->toContain('Wingie Enuygun Group’ta sigorta ürünleri geliştiriyorum.')->not->toContain('İş dışında da üretmeyi seviyorum')
         ->not->toContain('finansal veri ve yapay zekâyla çalıştım')->not->toContain('arkadaşlarımla oynamak için yaptığım oyunlar')
-        ->and($enAbout)->toContain('As a co-founder of Monafy, I design the architecture and lead development')->not->toContain('0.01%')
+        ->and($enAbout)->toContain('As a co-founder of Mona Agency, I design the architecture and lead development of Monafy')->not->toContain('0.01%')
         ->toContain('I build insurance products at Wingie Enuygun Group.')->not->toContain('I like making things outside work')
         ->not->toContain('Away from the screen');
     expect(substr_count($trAbout, '<p>'))->toBe(2)->and(substr_count($enAbout, '<p>'))->toBe(2);
@@ -125,7 +125,7 @@ it('keeps the site copy short and plain', function () {
         ->and(Str::betweenFirst($en, '<p class="brand-hero-intro">', '</p>'))->toBe('Hi, I’m Timurhan. I build software products and AI systems.');
 
     expect($tr)->toContain('Bir fikri ürüne dönüştürmek.')
-        ->toContain('Monafy’nin kurucu ortağı olarak')
+        ->toContain('Mona Agency’nin kurucu ortağı olarak')
         ->toContain('Web teknolojilerindeki gelişmeleri ve yapay zekânın ürün geliştirmeyi nasıl değiştirdiğini takip ediyorum.')
         ->toContain('Bir ürünün günlük kullanımını ve zaman içinde nasıl geliştirileceğini birlikte düşünürüm.')
         ->toContain('Derin düşünme')->toContain('İnce işçilik')
@@ -135,7 +135,7 @@ it('keeps the site copy short and plain', function () {
         ->not->toContain('Ürünü bir bütün olarak düşünürüm.')->not->toContain('sahada, su altında')
         ->not->toContain('Kod · Ürün · Merak')->not->toContain('beni en çok heyecanlandıran')
         ->not->toContain('arkasındaki case study')
-        ->and($en)->toContain('Turning an idea into a product.')->toContain('As a co-founder of Monafy,')
+        ->and($en)->toContain('Turning an idea into a product.')->toContain('As a co-founder of Mona Agency,')
         ->toContain('I follow developments in web technology and how AI is changing the way products are built.')
         ->toContain('Deep thinking')->toContain('Careful craft')
         ->not->toContain('Careful engineering, lasting products.')

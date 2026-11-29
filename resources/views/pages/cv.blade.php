@@ -229,13 +229,12 @@
         /* ---- Page ---- */
         .page {
             width: 210mm;
-            height: 297mm;
+            min-height: 297mm;
             margin: 20px auto;
             padding: 6mm 8mm;
             background: var(--surface);
             box-shadow: 0 4px 24px rgba(0,0,0,.08);
             position: relative;
-            overflow: hidden;
             display: flex;
             flex-direction: column;
         }
@@ -524,9 +523,8 @@
                 margin: 0;
                 box-shadow: none;
                 width: 210mm;
-                height: 297mm;
+                min-height: 297mm;
                 padding: 6mm 8mm;
-                overflow: hidden;
             }
             .page::before { display: none !important; }
             *, *::before, *::after {
@@ -596,7 +594,7 @@
             html { font-size: 14px; }
             .page {
                 width: min(210mm, calc(100% - 24px));
-                height: auto;
+                min-height: 0;
                 margin: 12px auto;
                 padding: 24px 18px;
             }

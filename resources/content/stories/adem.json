@@ -8,8 +8,8 @@
     "case_meta": {
       "project_name": "ADEM",
       "context": "founder",
-      "role": "Ürün tasarımı ve mühendislik",
-      "role_en": "Product design and engineering",
+      "role": "Ürün tasarımı ve geliştirme",
+      "role_en": "Product design and development",
       "period": "2026–",
       "technologies": [
         "React 19",

@@ -1,18 +1,18 @@
 {
   "meta": {
     "title": "Timurhan Kaya — Software & AI Developer",
-    "description": "Timurhan Kaya is a software and AI developer in Istanbul and a co-founder of Monafy, working on product architecture, web development and AI integrations."
+    "description": "Timurhan Kaya is a Software & AI Developer in Istanbul and co-founder of Mona Agency, the agency behind Monafy. Product architecture and AI integrations."
   },
   "cv": {
     "role": "Software & AI Developer",
-    "profile": "I’ve been developing software for insurance, finance and e-commerce since 2019. I design product architecture and build microservice-based systems and API integrations. I apply an AI-driven development lifecycle (AI-DLC) to planning, implementation, code review and testing.",
+    "profile": "I’ve been developing software for insurance, finance, e-commerce and SaaS since 2019. I design product architecture and build microservice-based systems and API integrations. I apply an AI-driven development lifecycle (AI-DLC) to planning, implementation, code review and testing.",
     "projects_title": "Selected projects",
     "project_descriptions": {
-      "adem": "An AI-powered teammate for software teams. I designed the workflow that connects task tracking with development tools.",
-      "monafy": "A research platform for Turkish and US stock markets with financial data, market reports and an AI assistant. I design the product architecture and lead development.",
-      "enuygun-sigorta": "I build quote comparison and purchase flows for car and health insurance and integrate insurer and payment services.",
-      "tamamlayc-saglk": "I designed the architecture and ERP/CRM modules for Genç Sigorta’s health insurance platform and integrated quote and policy services from more than 20 insurers.",
-      "edanisman": "I designed the service architecture for Sistem Global’s consulting application and built workflows for appointment scheduling and financial transactions."
+      "adem": "An AI-powered teammate for software teams.",
+      "monafy": "An AI-assisted research platform for Turkish and US stock markets.",
+      "enuygun-sigorta": "A comparison and purchase platform for insurance products.",
+      "tamamlayc-saglk": "A quote and policy platform for supplementary health insurance.",
+      "edanisman": "A web application for managing consulting processes."
     },
     "projects": [
       "adem",
@@ -117,13 +117,13 @@
   },
   "sidecard": {
     "now_title": "Now",
-    "now_body": "Software developer at Wingie Enuygun Group and co-founder of Monafy."
+    "now_body": "Software developer at Wingie Enuygun Group and co-founder of Mona Agency, the agency behind Monafy."
   },
   "about": {
     "title": "About",
     "lead": "",
-    "p1": "I’ve built software for insurance, finance and e-commerce since 2019. My work has ranged from preparing new products for launch to improving systems already in use.",
-    "p2": "I build insurance products at Wingie Enuygun Group. As a co-founder of Monafy, I design the architecture and lead development for AI-assisted research tools covering Turkish and US stock markets.",
+    "p1": "I’ve built software for insurance, finance, e-commerce and SaaS since 2019. My work has ranged from preparing new products for launch to improving systems already in use.",
+    "p2": "I build insurance products at Wingie Enuygun Group. As a co-founder of Mona Agency, I design the architecture and lead development of Monafy, with AI-assisted research tools covering Turkish and US stock markets.",
     "interests": "Interests & Hobbies",
     "hobbies": [
       "Volleyball",
@@ -192,7 +192,7 @@
         ]
       },
       {
-        "title": "Product engineering",
+        "title": "Product development",
         "items": [
           {
             "label": "Product architecture and API design"
@@ -236,13 +236,14 @@
       },
       {
         "role": "Co-founder",
-        "company": "Monafy",
+        "company": "Mona Agency",
         "meta": "",
         "period": "2025 - Present",
         "bullets": [
-          "Designing product flows and architecture for a platform with market data, market reports and an AI assistant for Turkish and US stock markets",
-          "Designed and built ADEM, a digital teammate that carries out development work",
-          "Directing development through ADEM and verifying the work before release"
+          "Build products in finance, product analytics and consumer apps",
+          "Design product architecture across web, mobile and backend, and lead development",
+          "Design and build AI-powered features in products such as Monafy and ADEM",
+          "Set up agent-driven development workflows and verify quality before release"
         ]
       },
       {
@@ -298,7 +299,7 @@
           {
             "key": "adem",
             "name": "ADEM",
-            "description": "An AI-powered teammate for software teams that brings task tracking, team communication and development tools together.",
+            "description": "An AI-powered teammate for software teams that brings task tracking and development tools together.",
             "stack": [
               "React 19",
               "TypeScript",
@@ -390,7 +391,7 @@
         "items": [
           {
             "name": "eDanışman",
-            "description": "A web application that lets Sistem Global manage its consulting workflows, appointment scheduling and financial transactions in one place.",
+            "description": "A web application where Sistem Global manages consulting workflows, appointments and financial transactions.",
             "stack": [
               "Laravel",
               "Nuxt.js",
@@ -445,7 +446,7 @@
           },
           {
             "name": "Transiyzi",
-            "description": "An AI-assisted translation platform for localising software and games. Teams can manage translation files in one place and integrate translation tasks into their development workflows through an API or the command line.",
+            "description": "An AI-assisted translation platform where teams manage software and game localisation files in one place.",
             "stack": [
               "Laravel",
               "Tailwind CSS",
@@ -462,7 +463,7 @@
           },
           {
             "name": "Dynorender",
-            "description": "A service that renders and caches pages built with JavaScript. It serves ready-to-read HTML so search engines can crawl the content and social platforms can generate link previews.",
+            "description": "A rendering and caching service that delivers JavaScript pages to search engines and bots as ready-to-read HTML.",
             "stack": [
               "Laravel",
               "Tailwind CSS",
@@ -763,7 +764,7 @@
           {
             "key": "smart-global",
             "name": "Smart Global",
-            "description": "A bilingual website that presents Smart Global’s valuation and advisory services and the industries it serves. Visitors can submit enquiries through the contact form.",
+            "description": "A bilingual website presenting Smart Global’s valuation and advisory services and the industries it works with.",
             "year": "2026",
             "stack": [
               "Next.js",
@@ -796,7 +797,7 @@
     "items": [
       {
         "title": "Insurance Industry Awards",
-        "body": "Won industry awards for innovative insurance platforms (product + engineering).",
+        "body": "Won industry awards for innovative insurance platforms (product + development).",
         "tag": "2022"
       },
       {

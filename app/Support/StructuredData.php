@@ -38,9 +38,9 @@ final class StructuredData
         return self::origin().'/#website';
     }
 
-    public static function monafyId(): string
+    public static function monaAgencyId(): string
     {
-        return self::origin().'/#monafy';
+        return self::origin().'/#mona-agency';
     }
 
     /**
@@ -65,7 +65,7 @@ final class StructuredData
             'givenName' => 'Timurhan',
             'familyName' => 'Kaya',
             'url' => Seo::route('home', [], $locale),
-            'jobTitle' => $locale === 'tr' ? 'Yazılım ve Yapay Zekâ Geliştiricisi' : 'Software & AI Developer',
+            'jobTitle' => Seo::JOB_TITLE,
             'worksFor' => ['@type' => 'Organization', 'name' => self::EMPLOYER],
             'knowsAbout' => ['Software development', 'Laravel', 'PHP', 'Next.js', 'Nuxt', 'PostgreSQL', 'Redis', 'Fintech', 'AI agents', 'Prompt engineering', 'Context engineering', 'AI integrations'],
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Istanbul', 'addressCountry' => 'TR'],
@@ -75,17 +75,17 @@ final class StructuredData
     }
 
     /**
-     * The company the person co-founded, linked back to them so engines join the two entities.
+     * The agency the person co-founded, with Monafy as its brand, linked back to them so engines join the entities.
      *
      * @return array<string, mixed>
      */
-    public static function monafy(): array
+    public static function monaAgency(): array
     {
         return [
             '@type' => 'Organization',
-            '@id' => self::monafyId(),
-            'name' => 'Monafy',
-            'url' => self::MONAFY,
+            '@id' => self::monaAgencyId(),
+            'name' => 'Mona Agency',
+            'brand' => ['@type' => 'Brand', 'name' => 'Monafy', 'url' => self::MONAFY],
             'founder' => ['@id' => self::personId()],
         ];
     }
