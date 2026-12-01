@@ -56,6 +56,9 @@ composer run test:imposter-coverage
 
 # Build frontend assets for production
 npm run build
+
+# Render the EN/TR share (OG) images, static cards and one per story, into public/ (needs Chrome; set CHROME_PATH)
+npm run og
 ```
 
 ## Main Routes
