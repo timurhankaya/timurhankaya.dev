@@ -60,15 +60,23 @@ npm run build
 
 ## Main Routes
 
+English paths are listed. Every route except `/sitemap.xml`, `/robots.txt` and
+`/site.webmanifest` also exists under `/tr` with its Turkish path (see
+`App\Support\LocalizedRoutes::PATHS`).
+
 - `/` - Home / portfolio
 - `/contact` - Contact
 - `/cv` - CV
 - `/games` - Games hub
-- `/games/imposter`
-- `/games/vampire`
-- `/blog`
+- `/games/imposter` and `/games/imposter/{roomCode}`
+- `/games/vampire` and `/games/vampire/{roomCode}`
+- `/writing` and `/writing/{slug}` - Writing (`/blog` redirects here)
+- `/case-studies` and `/case-studies/{slug}` - Case studies
+- `/feed.xml`
+- `/llms.txt`
 - `/sitemap.xml`
 - `/robots.txt`
+- `/site.webmanifest`
 
 ## Project Structure (high level)
 
