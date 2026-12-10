@@ -112,4 +112,10 @@ return [
         'too_many' => ':required rol seçili ama odada :players oyuncu var. Yeni oyuncuları bekle ya da rol sayısını azalt.',
         'too_few' => 'Odada :players oyuncu var ama :required rol seçili. Herkese bir rol düşmesi için rol ekle.',
     ],
+    // An open Vampire tab after the game moved to the games host.
+    'moved' => [
+        'title' => ':game taşındı',
+        'description' => 'Oyun artık tkaya Games’te. Bu sitedeki odalar oraya geçmedi, orada yeni bir oda kur.',
+        'cta' => 'tkaya Games’e git',
+    ],
 ];

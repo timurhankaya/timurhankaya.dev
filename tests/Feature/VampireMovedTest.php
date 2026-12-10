@@ -161,7 +161,7 @@ describe('switch on: links', function () {
 describe('switch on: open Livewire tabs', function () {
     beforeEach(fn () => moveVampire(false));
 
-    it('sends a stale room tab to the room on the new host without running its action', function () {
+    it('shows a stale room tab the moved notice with the link, without running its action', function () {
         $rooms = app(VampireRoomService::class);
         $created = $rooms->createRoom('Host');
         $joined = $rooms->joinRoom($created['code'], 'Guest');
@@ -171,29 +171,50 @@ describe('switch on: open Livewire tabs', function () {
 
         moveVampire();
 
-        $tab->call('refreshRoom')->assertRedirect(GAMES_HOST.'/games/vampire/'.$created['code']);
-        $tab->call('leave')->assertRedirect(GAMES_HOST.'/games/vampire/'.$created['code']);
+        $tab->call('refreshRoom')
+            ->assertSee('Vampire Village has moved')
+            ->assertSeeHtml('href="'.GAMES_HOST.'/"')
+            ->assertDontSeeHtml('wire:poll')
+            ->assertNoRedirect();
+        $tab->call('leave')->assertNoRedirect()->assertSee('Vampire Village has moved');
         expect($rooms->getRoom($created['code']))->toBe($before);
     });
 
-    it('sends a stale Turkish room tab to the Turkish room address', function () {
+    it('links a stale Turkish tab to the Turkish landing', function () {
         $code = app(VampireRoomService::class)->createRoom('Host')['code'];
         app()->setLocale('tr');
         $tab = Livewire::test(VampireRoom::class, ['roomCode' => $code]);
 
         moveVampire();
 
-        $tab->call('refreshRoom')->assertRedirect(GAMES_HOST.'/tr/oyunlar/vampir-koylu/'.$code);
+        $tab->call('refreshRoom')->assertSee('Vampir Köylü taşındı')->assertSeeHtml('href="'.GAMES_HOST.'/tr"');
     });
 
-    it('sends a stale entry tab to the landing, even when it only types', function () {
+    it('shows a stale entry tab the notice, even when it only types, and creates no room', function () {
         $tab = Livewire::test(VampireIndex::class);
 
         moveVampire();
 
-        $tab->set('roomCode', 'AB')->assertRedirect(GAMES_HOST.'/');
-        $tab->call('createRoom')->assertRedirect(GAMES_HOST.'/');
+        $tab->set('roomCode', 'AB')->assertSee('Vampire Village has moved');
+        $tab->call('createRoom')->assertNoRedirect()->assertSee('Vampire Village has moved');
         expect(collect(session()->all())->keys()->filter(fn (string $key) => str_starts_with($key, 'vampire.player.')))->toBeEmpty();
+    });
+
+    it('answers a real Livewire request from a page opened before the switch', function () {
+        $html = $this->get('/tr/oyunlar/vampir-koylu')->assertOk()->getContent();
+        preg_match_all('~wire:snapshot="([^"]+)"~', $html, $matches);
+        $snapshot = collect($matches[1])->map(fn (string $raw) => html_entity_decode($raw))
+            ->first(fn (string $raw) => data_get(json_decode($raw, true), 'memo.name') === 'games.vampire.index');
+        expect($snapshot)->toBeString();
+
+        moveVampire();
+
+        $update = $this->withHeader('X-Livewire', 'true')->postJson(Livewire::getUpdateUri(), ['components' => [[
+            'snapshot' => $snapshot, 'updates' => (object) [], 'calls' => [['path' => '', 'method' => 'createRoom', 'params' => []]],
+        ]]])->assertOk();
+
+        expect($update->json('components.0.effects.redirect'))->toBeNull()
+            ->and($update->json('components.0.effects.html'))->toContain('Vampir Köylü taşındı')->toContain('href="'.GAMES_HOST.'/tr"');
     });
 });
 

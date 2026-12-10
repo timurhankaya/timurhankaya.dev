@@ -112,4 +112,10 @@ return [
         'too_many' => ':required roles are set but only :players players are here. Wait for more players or remove roles.',
         'too_few' => ':players players are here but only :required roles are set. Add roles so everyone gets one.',
     ],
+    // An open Vampire tab after the game moved to the games host.
+    'moved' => [
+        'title' => ':game has moved',
+        'description' => 'The game now lives on tkaya Games. Rooms from this site do not carry over, so open a new room there.',
+        'cta' => 'Go to tkaya Games',
+    ],
 ];

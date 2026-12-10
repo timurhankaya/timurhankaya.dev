@@ -8,7 +8,6 @@ use App\Livewire\Games\Concerns\MovedToGamesHost;
 use App\Livewire\Games\Concerns\WithLocalSimulation;
 use App\Services\Vampire\VampireRoomService;
 use App\Support\GameIdentity;
-use App\Support\Games\GamesHost;
 use App\Support\Games\VampireRoomPresenter;
 use App\Support\Seo;
 use Illuminate\View\View;
@@ -556,14 +555,9 @@ class Room extends Component
         $this->showPlayers = false;
     }
 
-    protected function gamesHostUrl(): string
-    {
-        return GamesHost::vampireUrl($this->roomCode);
-    }
-
     public function render(): View
     {
-        return view('livewire.games.vampire.room');
+        return $this->movedNotice() ?? view('livewire.games.vampire.room');
     }
 
     /** @return list<array{icon: string, type: string, text: string}> */

@@ -5,7 +5,6 @@ namespace App\Livewire\Games\Vampire;
 use App\Livewire\Games\Concerns\MovedToGamesHost;
 use App\Services\Vampire\VampireRoomService;
 use App\Support\GameIdentity;
-use App\Support\Games\GamesHost;
 use App\Support\Seo;
 use Illuminate\View\View;
 use Livewire\Attributes\On;
@@ -93,14 +92,9 @@ class Index extends Component
         return 'vampire.player.'.$code;
     }
 
-    protected function gamesHostUrl(): string
-    {
-        return GamesHost::vampireUrl();
-    }
-
     public function render(): View
     {
-        return view('livewire.games.vampire.index', [
+        return $this->movedNotice() ?? view('livewire.games.vampire.index', [
             'hasIdentity' => GameIdentity::exists(),
         ]);
     }
