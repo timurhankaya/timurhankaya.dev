@@ -5,11 +5,11 @@
   },
   "cv": {
     "role": "Software & AI Developer",
-    "profile": "2019’dan bu yana sigorta, finans, e-ticaret ve SaaS alanlarında yazılım geliştiriyorum. Ürün mimarisi tasarlıyor, mikroservis tabanlı sistemler ve API entegrasyonları geliştiriyorum. Planlama, geliştirme, kod inceleme ve test süreçlerinde AI-DLC yaklaşımını uyguluyorum.",
+    "profile": "2019’dan bu yana sigorta, finans, e-ticaret ve SaaS alanlarında canlı ortamda çalışan yazılımlar geliştiriyorum. Ürün mimarisi tasarlıyor, mikroservis tabanlı sistemler ve API entegrasyonları geliştiriyorum. Planlama, geliştirme, kod inceleme ve test süreçlerinde AI-DLC yaklaşımını uyguluyorum.",
     "projects_title": "Seçili projeler",
     "project_descriptions": {
-      "adem": "Yazılım ekipleri için yapay zekâ destekli çalışma arkadaşı.",
-      "monafy": "Türkiye ve ABD borsaları için yapay zekâ destekli araştırma platformu.",
+      "adem": "Yapay zekâ kodlama ajanlarını yazılım teslim sürecinin tamamında yöneten, kural tabanlı onay adımları ve izole çalıştırma sunan çok kiracılı platform.",
+      "monafy": "Türkiye ve ABD borsaları için mikroservis mimarisiyle geliştirilen, web ve mobil uygulaması olan piyasa verisi platformu.",
       "enuygun-sigorta": "Sigorta ürünleri için karşılaştırma ve satın alma platformu.",
       "tamamlayc-saglk": "Tamamlayıcı sağlık sigortası için teklif ve poliçe platformu.",
       "edanisman": "Danışmanlık süreçlerinin yönetimi için web uygulaması."
@@ -122,8 +122,8 @@
   "about": {
     "title": "Hakkımda",
     "lead": "",
-    "p1": "2019’dan bu yana sigorta, finans, e-ticaret ve SaaS alanlarında yazılım geliştiriyorum. Bu deneyim, yeni bir ürünü yayına hazırlamaktan kullanımda olan sistemleri iyileştirmeye kadar uzanıyor.",
-    "p2": "Wingie Enuygun Group’ta sigorta ürünleri geliştiriyorum. Monafy’nin kurucu ortağı olarak Türkiye ve ABD borsalarına yönelik yapay zekâ destekli araştırma araçlarının mimarisini tasarlıyor ve geliştirme sürecini yönetiyorum.",
+    "p1": "2019’dan bu yana finans, sigorta, e-ticaret ve SaaS alanlarında canlı ortamda çalışan yazılımlar geliştiriyorum. Wingie Enuygun Group’ta sigorta ürünleri için web uygulamaları geliştiriyor, ödeme ve sigorta şirketi API’lerini entegre ediyor, şirketin AI-DLC çalışmalarına katkıda bulunuyorum.",
+    "p2": "Monafy’nin kurucu ortağı olarak iki ürünü baştan sona geliştirdim: Türkiye ve ABD borsaları için piyasa verisi platformu Monafy ve yapay zekâ kodlama ajanlarını yazılım teslim sürecinin tamamında yöneten ADEM. Monafy her gün ADEM üzerinden geliştiriliyor. Depo düzeyindeki talimatlar, bağımsız incelemeler, otomatik testler ve yayın öncesi kontroller, ajanların büyük bir kod tabanındaki çıktısını canlıya hazır tutuyor.",
     "interests": "İlgi Alanları & Hobiler",
     "hobbies": [
       "Voleybol",
@@ -228,7 +228,7 @@
         "period": "Ekim 2024 - Şu An",
         "bullets": [
           "Sigorta ürünlerine yönelik web uygulamalarını ve poliçe satın alma süreçlerini geliştiriyorum",
-          "Sigorta ve ödeme servislerini ürünlere entegre ediyorum",
+          "Ödeme ve sigorta şirketi API’lerini entegre ediyorum",
           "Sigorta alanında yapay zekâ uygulamaları geliştiriyorum",
           "Şirket içi AI-DLC çalışmalarına katkıda bulunuyorum",
           "Canlı uygulamaların bakımı, performansı ve güvenilirliği üzerinde çalışıyorum"
@@ -240,9 +240,9 @@
         "meta": "",
         "period": "2025 - Şu An",
         "bullets": [
-          "Türkiye ve ABD borsaları için piyasa verisi, piyasa raporları ve AI asistanı sunan ürünün akışlarını ve mimarisini tasarlıyorum",
-          "Geliştirme işlerini yürüten dijital ekip arkadaşı ADEM’i tasarlayıp geliştirdim",
-          "Geliştirme sürecini ADEM üzerinden yönetiyor, çıkan işi yayından önce doğruluyorum"
+          "Türkiye ve ABD borsaları için piyasa verisi platformu Monafy’yi Kafka ile veri alan mikroservisler, web istemcisi ve mobil uygulamayla geliştirdim",
+          "Yapay zekâ kodlama ajanlarını kural tabanlı onay adımları, izole çalıştırma ve canlı ortama kontrollü erişimle yöneten çok kiracılı platform ADEM’i tasarlayıp geliştirdim",
+          "Monafy’yi her gün ADEM üzerinden geliştiriyor, depo düzeyindeki talimatlar, bağımsız incelemeler, otomatik testler ve yayın öncesi kontrollerle ajan çıktısını canlıya hazır tutuyorum"
         ]
       },
       {
@@ -298,7 +298,7 @@
           {
             "key": "adem",
             "name": "ADEM",
-            "description": "Yazılım ekipleri için yapay zekâ destekli bir çalışma arkadaşı. Görev takibini ve geliştirme araçlarını bir araya getirir.",
+            "description": "Yapay zekâ kodlama ajanlarını yazılım teslim sürecinin tamamında yöneten çok kiracılı platform. Kural tabanlı onay adımları, izole çalıştırma ve canlı ortama kontrollü erişim sunar.",
             "stack": [
               "React 19",
               "TypeScript",
@@ -361,7 +361,7 @@
           },
           {
             "name": "Monafy",
-            "description": "Türkiye ve ABD borsaları için finansal veri, piyasa raporları ve yapay zekâ asistanı sunan araştırma platformu.",
+            "description": "Türkiye ve ABD borsaları için piyasa verisi platformu. Kafka ile veri alan mikroservisler, web istemcisi ve mobil uygulamadan oluşur.",
             "stack": [
               "Laravel",
               "Nuxt.js",
@@ -369,6 +369,7 @@
               "PostgreSQL",
               "MongoDB",
               "Redis",
+              "Kafka",
               "Docker",
               "TimescaleDB",
               "Socket.io"

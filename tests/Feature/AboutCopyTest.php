@@ -17,12 +17,12 @@ it('describes current work and Monafy without a hobby paragraph', function () {
     $trAbout = Str::betweenFirst($tr, '<div class="brand-about-copy">', '<div id="skills"');
     $enAbout = Str::betweenFirst($en, '<div class="brand-about-copy">', '<div id="skills"');
 
-    expect($trAbout)->toContain('Monafy’nin kurucu ortağı olarak Türkiye ve ABD borsalarına yönelik yapay zekâ destekli araştırma araçlarının mimarisini tasarlıyor ve geliştirme sürecini yönetiyorum.')
+    expect($trAbout)->toContain('Monafy’nin kurucu ortağı olarak iki ürünü baştan sona geliştirdim')->toContain('Monafy her gün ADEM üzerinden geliştiriliyor.')
         ->not->toContain('%0,01')->not->toContain('Cloudflare')
-        ->toContain('Wingie Enuygun Group’ta sigorta ürünleri geliştiriyorum.')->not->toContain('İş dışında da üretmeyi seviyorum')
+        ->toContain('Wingie Enuygun Group’ta sigorta ürünleri için web uygulamaları geliştiriyor')->not->toContain('İş dışında da üretmeyi seviyorum')
         ->not->toContain('finansal veri ve yapay zekâyla çalıştım')->not->toContain('arkadaşlarımla oynamak için yaptığım oyunlar')
-        ->and($enAbout)->toContain('As a co-founder of Monafy, I design the architecture and lead development')->not->toContain('0.01%')
-        ->toContain('I build insurance products at Wingie Enuygun Group.')->not->toContain('I like making things outside work')
+        ->and($enAbout)->toContain('As a co-founder of Monafy, I built two products end to end')->toContain('Monafy is developed through ADEM every day.')->not->toContain('0.01%')
+        ->toContain('At Wingie Enuygun Group, I develop web applications for insurance products')->not->toContain('I like making things outside work')
         ->not->toContain('Away from the screen');
     expect(substr_count($trAbout, '<p>'))->toBe(2)->and(substr_count($enAbout, '<p>'))->toBe(2);
 });

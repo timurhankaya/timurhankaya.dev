@@ -5,11 +5,11 @@
   },
   "cv": {
     "role": "Software & AI Developer",
-    "profile": "I’ve been developing software for insurance, finance, e-commerce and SaaS since 2019. I design product architecture and build microservice-based systems and API integrations. I apply an AI-driven development lifecycle (AI-DLC) to planning, implementation, code review and testing.",
+    "profile": "I’ve been building production software for insurance, finance, e-commerce and SaaS since 2019. I design product architecture and build microservice-based systems and API integrations. I apply an AI-driven development lifecycle (AI-DLC) to planning, implementation, code review and testing.",
     "projects_title": "Selected projects",
     "project_descriptions": {
-      "adem": "An AI-powered teammate for software teams.",
-      "monafy": "An AI-assisted research platform for Turkish and US stock markets.",
+      "adem": "A multi-tenant platform that orchestrates AI coding agents across the software delivery lifecycle, with rule-based approval gates and isolated execution.",
+      "monafy": "A market data platform for Turkish and US stock markets, built as microservices with a web client and a mobile app.",
       "enuygun-sigorta": "A comparison and purchase platform for insurance products.",
       "tamamlayc-saglk": "A quote and policy platform for supplementary health insurance.",
       "edanisman": "A web application for managing consulting processes."
@@ -122,8 +122,8 @@
   "about": {
     "title": "About",
     "lead": "",
-    "p1": "I’ve built software for insurance, finance, e-commerce and SaaS since 2019. My work has ranged from preparing new products for launch to improving systems already in use.",
-    "p2": "I build insurance products at Wingie Enuygun Group. As a co-founder of Monafy, I design the architecture and lead development for AI-assisted research tools covering Turkish and US stock markets.",
+    "p1": "I’ve been building production software for finance, insurance, e-commerce and SaaS since 2019. At Wingie Enuygun Group, I develop web applications for insurance products, integrate payment and insurer APIs, and contribute to the company’s AI-DLC initiatives.",
+    "p2": "As a co-founder of Monafy, I built two products end to end: Monafy, a market data platform for Turkish and US stock markets, and ADEM, which orchestrates AI coding agents across the delivery lifecycle. Monafy is developed through ADEM every day. Repository-level instructions, independent reviews, automated tests and pre-release checks keep agent output production-ready on a large codebase.",
     "interests": "Interests & Hobbies",
     "hobbies": [
       "Volleyball",
@@ -228,7 +228,7 @@
         "period": "Oct 2024 - Present",
         "bullets": [
           "Build web applications and policy purchase flows for insurance products",
-          "Integrate insurance and payment services",
+          "Integrate payment and insurer APIs",
           "Develop AI applications for insurance",
           "Contribute to the company’s AI-DLC initiatives",
           "Maintain production applications and work on performance and reliability"
@@ -240,9 +240,9 @@
         "meta": "",
         "period": "2025 - Present",
         "bullets": [
-          "Designing product flows and architecture for a platform with market data, market reports and an AI assistant for Turkish and US stock markets",
-          "Designed and built ADEM, a digital teammate that carries out development work",
-          "Directing development through ADEM and verifying the work before release"
+          "Built Monafy, a market data platform for Turkish and US stock markets, as microservices with Kafka-based ingestion, a web client and a mobile app",
+          "Designed and built ADEM, a multi-tenant platform that orchestrates AI coding agents with rule-based approval gates, isolated execution and controlled access to production",
+          "Develop Monafy through ADEM every day and keep agent output production-ready with repository-level instructions, independent reviews, automated tests and pre-release checks"
         ]
       },
       {
@@ -298,7 +298,7 @@
           {
             "key": "adem",
             "name": "ADEM",
-            "description": "An AI-powered teammate for software teams that brings task tracking and development tools together.",
+            "description": "A multi-tenant platform that orchestrates AI coding agents across the software delivery lifecycle, with rule-based approval gates, isolated execution and controlled access to production.",
             "stack": [
               "React 19",
               "TypeScript",
@@ -361,7 +361,7 @@
           },
           {
             "name": "Monafy",
-            "description": "A research platform for Turkish and US stock markets with financial data, market reports and an AI assistant.",
+            "description": "A market data platform for Turkish and US stock markets, built as microservices with Kafka-based data ingestion, a web client and a mobile app.",
             "stack": [
               "Laravel",
               "Nuxt.js",
@@ -369,6 +369,7 @@
               "PostgreSQL",
               "MongoDB",
               "Redis",
+              "Kafka",
               "Docker",
               "TimescaleDB",
               "Socket.io"
