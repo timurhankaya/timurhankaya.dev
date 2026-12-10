@@ -85,6 +85,8 @@
     "imposter.copyCode": "Kodu kopyala",
     "imposter.copyLink": "Linki kopyala",
     "imposter.joinError": "Katılamadık. Oda bulunamadı.",
+    "imposter.errors.rate_limited": "Bu oda için çok fazla yanlış şifre denendi. Bir dakika bekleyip tekrar dene.",
+    "imposter.errors.too_many_rooms": "Kısa sürede çok fazla oda kurdun. Biraz bekleyip tekrar dene.",
     "imposter.errors.wrong_password": "Oda şifresi yanlış.",
     "imposter.errors.password_required": "Lütfen oda şifresini gir.",
     "imposter.errors.game_started": "Oyun zaten başlamış.",

@@ -164,8 +164,8 @@ class Room extends Component
                 GameIdentity::emoji(),
             );
         } catch (\InvalidArgumentException $e) {
-            if ($e->getMessage() === 'wrong_password') {
-                $this->addError('joinPassword', (string) __('imposter.errors.wrong_password'));
+            if (in_array($e->getMessage(), ['wrong_password', 'rate_limited'], true)) {
+                $this->addError('joinPassword', (string) __('imposter.errors.'.$e->getMessage()));
 
                 return;
             }

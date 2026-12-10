@@ -5,6 +5,8 @@ namespace App\Livewire\Games\Imposter;
 use App\Services\Imposter\ImposterRoomService;
 use App\Support\GameIdentity;
 use App\Support\Seo;
+use App\Support\VisitorIp;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -32,6 +34,15 @@ class Index extends Component
         $validated = $this->validate([
             'createPassword' => ['nullable', 'string', 'max:32'],
         ]);
+
+        // Counted after validation, so only rooms that are really created use up the visitor's hour.
+        $key = 'imposter-room-create:'.VisitorIp::of(request());
+        if (RateLimiter::tooManyAttempts($key, (int) config('games.imposter.limits.rooms_per_hour'))) {
+            $this->error = (string) __('imposter.errors.too_many_rooms');
+
+            return null;
+        }
+        RateLimiter::hit($key, 3600);
 
         $created = $rooms->createRoom(
             GameIdentity::name(),
@@ -62,13 +73,23 @@ class Index extends Component
 
         $code = strtoupper(trim($validated['roomCode']));
 
-        $joined = $rooms->joinRoom(
-            $code,
-            GameIdentity::name(),
-            $validated['joinPassword'] ?: null,
-            GameIdentity::color(),
-            GameIdentity::emoji(),
-        );
+        try {
+            $joined = $rooms->joinRoom(
+                $code,
+                GameIdentity::name(),
+                $validated['joinPassword'] ?: null,
+                GameIdentity::color(),
+                GameIdentity::emoji(),
+            );
+        } catch (\InvalidArgumentException $e) {
+            // Same notices as the room page; this page shows them in its alert box.
+            if (! in_array($e->getMessage(), ['wrong_password', 'game_started', 'rate_limited'], true)) {
+                throw $e;
+            }
+            $this->error = (string) __('imposter.errors.'.$e->getMessage());
+
+            return null;
+        }
 
         if ($joined === null) {
             $this->error = (string) __('imposter.roomNotFoundDesc');

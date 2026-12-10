@@ -85,6 +85,8 @@
     "imposter.copyCode": "Copy code",
     "imposter.copyLink": "Copy link",
     "imposter.joinError": "Could not join. Room not found.",
+    "imposter.errors.rate_limited": "Too many wrong passwords for this room. Wait a minute and try again.",
+    "imposter.errors.too_many_rooms": "You have created many rooms in a short time. Wait a little and try again.",
     "imposter.errors.wrong_password": "Wrong room password.",
     "imposter.errors.game_started": "The game has already started.",
     "imposter.waitingForRole": "Your role is on the way…",

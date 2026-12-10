@@ -4,6 +4,7 @@ namespace App\Services\Games;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 abstract class CacheRoomService
@@ -63,7 +64,19 @@ abstract class CacheRoomService
                 return null;
             }
 
-            $this->assertRoomJoinable($room, $password);
+            // Counted under the room lock, so every join path and every visitor share one counter per room.
+            $limit = $this->comparesPassword($room) ? $this->wrongPasswordsPerMinute() : null;
+            if ($limit !== null && RateLimiter::tooManyAttempts($this->wrongPasswordKey($code), $limit)) {
+                throw new \InvalidArgumentException('rate_limited');
+            }
+            try {
+                $this->assertRoomJoinable($room, $password);
+            } catch (\InvalidArgumentException $e) {
+                if ($limit !== null && $e->getMessage() === 'wrong_password') {
+                    RateLimiter::hit($this->wrongPasswordKey($code), 60);
+                }
+                throw $e;
+            }
 
             $playerId = (string) Str::uuid();
             $players = (array) ($room['players'] ?? []);
@@ -215,6 +228,29 @@ abstract class CacheRoomService
         if ($roomPassword !== null && $roomPassword !== $this->normalizePassword($password)) {
             throw new \InvalidArgumentException('wrong_password');
         }
+    }
+
+    /**
+     * Wrong passwords a room takes per minute from every visitor together, or null for no limit (the default).
+     */
+    protected function wrongPasswordsPerMinute(): ?int
+    {
+        return null;
+    }
+
+    protected function wrongPasswordKey(string $code): string
+    {
+        return $this->roomNamespace().':join-fail:'.$code;
+    }
+
+    /**
+     * Whether a join compares a password: a protected room in its lobby (a started room refuses first).
+     *
+     * @param  array<string, mixed>  $room
+     */
+    protected function comparesPassword(array $room): bool
+    {
+        return ($room['status'] ?? null) === $this->lobbyStatus() && is_string($room['password'] ?? null) && $room['password'] !== '';
     }
 
     /**

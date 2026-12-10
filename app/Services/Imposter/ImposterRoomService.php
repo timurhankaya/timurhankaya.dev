@@ -53,6 +53,11 @@ final class ImposterRoomService extends CacheRoomService
         return ImposterRoomStatus::Lobby->value;
     }
 
+    protected function wrongPasswordsPerMinute(): ?int
+    {
+        return (int) config('games.imposter.limits.wrong_passwords_per_minute');
+    }
+
     /**
      * @return array<string, mixed>
      */
