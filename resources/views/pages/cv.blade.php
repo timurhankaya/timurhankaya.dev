@@ -625,6 +625,7 @@
 @else
 <nav class="cv-controls no-print" aria-label="{{ $locale === 'tr' ? 'CV seçenekleri' : 'CV options' }}">
     <a href="{{ $cvUrl }}?ats=1">{{ $locale === 'tr' ? 'ATS sürümü' : 'ATS version' }}</a>
+    <a href="{{ \App\Support\Seo::route('cover-letter', [], $locale) }}">{{ $tx(data_get($content, 'cover_letter.title')) }}</a>
     <button class="print-btn" onclick="window.print()">{{ $t['print_btn'] }}</button>
 </nav>
 

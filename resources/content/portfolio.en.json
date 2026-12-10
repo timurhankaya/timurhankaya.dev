@@ -820,5 +820,25 @@
     "linkedin_label": "LinkedIn",
     "github_label": "GitHub",
     "cta": "Send an email"
+  },
+  "cover_letter": {
+    "title": "Cover letter",
+    "greeting": "Dear Hiring Team,",
+    "opening": "Over the past :years years, I have built production software across finance, insurance and SaaS. Currently at Wingie Enuygun Group, I develop web applications, integrate payment and insurer APIs, and contribute to the company’s AI-DLC initiatives.",
+    "products_intro": "Independently, I built two products end to end:",
+    "products": [
+      {
+        "name": "ADEM",
+        "description": "A multi-tenant platform that orchestrates AI coding agents across the software delivery lifecycle, with rule-based human approval gates, isolated execution and controlled access to production."
+      },
+      {
+        "name": "Monafy",
+        "description": "A market data platform for BIST and US equities, built as microservices with Kafka-based ingestion, a web client and a mobile app."
+      }
+    ],
+    "practice": "Monafy is developed through ADEM every day. Agent output stays production-ready on a large codebase through repository-level instructions, independent reviews, automated tests and pre-release checks.",
+    "portfolio_label": "Portfolio",
+    "closing": "I would welcome the chance to connect.",
+    "sign_off": "Best regards,"
   }
 }

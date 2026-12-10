@@ -816,5 +816,25 @@
     "linkedin_label": "LinkedIn",
     "github_label": "GitHub",
     "cta": "E-posta gönder"
+  },
+  "cover_letter": {
+    "title": "Ön yazı",
+    "greeting": "Sayın İşe Alım Ekibi,",
+    "opening": "Son :years yılda finans, sigorta ve SaaS alanlarında canlı ortamda çalışan yazılımlar geliştirdim. Şu anda Wingie Enuygun Group’ta web uygulamaları geliştiriyor, ödeme ve sigorta şirketi API’lerini entegre ediyor ve şirketin AI-DLC çalışmalarına katkı veriyorum.",
+    "products_intro": "Bağımsız olarak iki ürünü uçtan uca geliştirdim:",
+    "products": [
+      {
+        "name": "ADEM",
+        "description": "Yapay zekâ kodlama ajanlarını yazılım teslim sürecinin tamamında yöneten çok kiracılı platform; kural tabanlı insan onayı adımları, izole çalıştırma ve canlı ortama kontrollü erişim sunar."
+      },
+      {
+        "name": "Monafy",
+        "description": "BIST ve ABD hisseleri için piyasa verisi platformu; Kafka tabanlı veri alımıyla mikroservis mimarisinde geliştirildi, web ve mobil uygulaması var."
+      }
+    ],
+    "practice": "Monafy her gün ADEM üzerinden geliştiriliyor. Büyük bir kod tabanında ajan çıktısını depo düzeyindeki talimatlar, bağımsız incelemeler, otomatik testler ve yayın öncesi kontrollerle canlıya hazır tutuyorum.",
+    "portfolio_label": "Portfolyo",
+    "closing": "Tanışma fırsatı bulmaktan memnuniyet duyarım.",
+    "sign_off": "Saygılarımla,"
   }
 }

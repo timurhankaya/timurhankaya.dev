@@ -46,6 +46,7 @@ foreach (Seo::supportedLocales() as $locale) {
         });
         $register('contact', fn (PortfolioContentService $portfolio) => view('pages.contact', ['content' => $portfolio->get()]));
         $register('cv', fn () => view('pages.cv'));
+        $register('cover-letter', fn () => view('pages.cover-letter'));
         $register('games.index', fn () => view('pages.games.index'));
         foreach (['imposter', 'vampire'] as $game) {
             $register('games.'.$game.'.index', fn () => view('pages.games.'.$game.'.index'));

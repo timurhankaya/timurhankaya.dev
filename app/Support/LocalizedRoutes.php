@@ -11,6 +11,7 @@ final class LocalizedRoutes
         'home' => ['en' => '', 'tr' => ''],
         'contact' => ['en' => 'contact', 'tr' => 'iletisim'],
         'cv' => ['en' => 'cv', 'tr' => 'ozgecmis'],
+        'cover-letter' => ['en' => 'cover-letter', 'tr' => 'on-yazi'],
         'games.index' => ['en' => 'games', 'tr' => 'oyunlar'],
         'games.imposter.index' => ['en' => 'games/imposter', 'tr' => 'oyunlar/kelime-casusu'],
         'games.imposter.room' => ['en' => 'games/imposter/{roomCode}', 'tr' => 'oyunlar/kelime-casusu/{roomCode}'],
