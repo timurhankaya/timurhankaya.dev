@@ -196,7 +196,7 @@ return [
     'writing_empty' => 'No articles are published yet.',
     'writing_empty_link' => 'Read the case studies',
     'breadcrumb' => 'Breadcrumb',
-    'llms_intro' => 'Timurhan Kaya is a Software & AI Developer based in Istanbul. As a co-founder of Mona Agency, he works on product architecture and development of Monafy.',
+    'llms_intro' => 'Timurhan Kaya is a Software & AI Developer based in Istanbul. As a co-founder of Monafy, he works on product architecture and development.',
     'llms_writing' => 'Writing',
     'llms_cases' => 'Case study',
     'llms_projects' => 'Projects',

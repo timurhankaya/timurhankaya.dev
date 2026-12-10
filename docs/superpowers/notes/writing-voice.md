@@ -105,7 +105,7 @@ Vendor names for market-data sources (Yahoo Finance, FMP), credentials, hostname
 
 ## Brand and market language (20 October 2026)
 
-General identity: Software & AI Developer · Co-founder / Software & AI Developer · Kurucu ortak (the title stays in English on Turkish pages). Never title the owner "engineer" or "mühendis" and do not abbreviate the title. Connect co-founder to Mona Agency, the agency behind Monafy, in the bio; keep historical job roles accurate. Do not repeat the role in every article.
+General identity: Software & AI Developer · Co-founder / Software & AI Developer · Kurucu ortak (the title stays in English on Turkish pages). Never title the owner "engineer" or "mühendis" and do not abbreviate the title. Connect co-founder to Monafy in the bio; keep historical job roles accurate. Do not repeat the role in every article.
 
 General product market language: Türkiye ve ABD borsaları / Turkish and US stock markets. Do not use the BIST-and-Nasdaq pairing as a product description. Specific code identifiers may be explained without overstating coverage.
 

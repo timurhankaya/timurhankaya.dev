@@ -62,7 +62,7 @@ it('keeps the portfolio biography and CV skills summary distinct', function () {
 
 it('orders the CV experience and links ADEM to its case study', function (string $locale, string $path) {
     $content = json_decode(file_get_contents(resource_path("content/portfolio.{$locale}.json")), true, flags: JSON_THROW_ON_ERROR);
-    expect(array_column($content['experience']['items'], 'company'))->toBe(['Wingie Enuygun Group', 'Mona Agency', 'MONEO YAZILIM A.Ş.', 'MONEO YAZILIM A.Ş.'])
+    expect(array_column($content['experience']['items'], 'company'))->toBe(['Wingie Enuygun Group', 'Monafy', 'MONEO YAZILIM A.Ş.', 'MONEO YAZILIM A.Ş.'])
         ->and(array_column($content['skills']['groups'], 'title'))->toHaveCount(3);
 
     $this->seed(StorySeeder::class);

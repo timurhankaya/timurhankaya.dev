@@ -59,8 +59,8 @@ final class Seo
             : self::currentLocale();
 
         return $resolvedLocale === 'tr'
-            ? 'Timurhan Kaya, İstanbul’da '.self::JOB_TITLE.', Monafy’yi geliştiren Mona Agency’nin kurucu ortağı. Projeler, teknik yazılar ve vaka incelemeleri.'
-            : 'Timurhan Kaya, '.self::JOB_TITLE.' in Istanbul and co-founder of Mona Agency, the agency behind Monafy. Projects, technical articles and case studies.';
+            ? 'Timurhan Kaya, İstanbul’da '.self::JOB_TITLE.', Monafy’nin kurucu ortağı. Projeler, teknik yazılar ve vaka incelemeleri.'
+            : 'Timurhan Kaya, '.self::JOB_TITLE.' in Istanbul and a co-founder of Monafy. Projects, technical articles and case studies.';
     }
 
     /**

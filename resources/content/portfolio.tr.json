@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Timurhan Kaya — Software & AI Developer",
-    "description": "Timurhan Kaya: İstanbul’da Software & AI Developer, Monafy’yi geliştiren Mona Agency’nin kurucu ortağı. Ürün mimarisi ve yapay zekâ entegrasyonları."
+    "description": "Timurhan Kaya: İstanbul’da Software & AI Developer, Monafy kurucu ortağı. Ürün mimarisi ve yapay zekâ entegrasyonları."
   },
   "cv": {
     "role": "Software & AI Developer",
@@ -117,13 +117,13 @@
   },
   "sidecard": {
     "now_title": "Şu an",
-    "now_body": "Wingie Enuygun Group’ta yazılım geliştiriciyim ve Monafy’yi geliştiren Mona Agency’nin kurucu ortağıyım."
+    "now_body": "Wingie Enuygun Group’ta yazılım geliştiriciyim ve Monafy’nin kurucu ortağıyım."
   },
   "about": {
     "title": "Hakkımda",
     "lead": "",
     "p1": "2019’dan bu yana sigorta, finans, e-ticaret ve SaaS alanlarında yazılım geliştiriyorum. Bu deneyim, yeni bir ürünü yayına hazırlamaktan kullanımda olan sistemleri iyileştirmeye kadar uzanıyor.",
-    "p2": "Wingie Enuygun Group’ta sigorta ürünleri geliştiriyorum. Mona Agency’nin kurucu ortağı olarak ajansın ürünü Monafy’de Türkiye ve ABD borsalarına yönelik yapay zekâ destekli araştırma araçlarının mimarisini tasarlıyor ve geliştirme sürecini yönetiyorum.",
+    "p2": "Wingie Enuygun Group’ta sigorta ürünleri geliştiriyorum. Monafy’nin kurucu ortağı olarak Türkiye ve ABD borsalarına yönelik yapay zekâ destekli araştırma araçlarının mimarisini tasarlıyor ve geliştirme sürecini yönetiyorum.",
     "interests": "İlgi Alanları & Hobiler",
     "hobbies": [
       "Voleybol",
@@ -236,14 +236,13 @@
       },
       {
         "role": "Kurucu Ortak",
-        "company": "Mona Agency",
+        "company": "Monafy",
         "meta": "",
         "period": "2025 - Şu An",
         "bullets": [
-          "Finans, ürün analitiği ve tüketici uygulamaları alanlarında ürünler geliştiriyorum",
-          "Web, mobil ve sunucu tarafında ürün mimarisini tasarlıyor, geliştirme sürecini yönetiyorum",
-          "Monafy ve ADEM gibi ürünlerde yapay zekâ destekli özellikler tasarlıyor ve geliştiriyorum",
-          "Kodlama ajanlarıyla yürütülen geliştirme süreçlerini kuruyor, yayın öncesi kalite kontrolünü yapıyorum"
+          "Türkiye ve ABD borsaları için piyasa verisi, piyasa raporları ve AI asistanı sunan ürünün akışlarını ve mimarisini tasarlıyorum",
+          "Geliştirme işlerini yürüten dijital ekip arkadaşı ADEM’i tasarlayıp geliştirdim",
+          "Geliştirme sürecini ADEM üzerinden yönetiyor, çıkan işi yayından önce doğruluyorum"
         ]
       },
       {

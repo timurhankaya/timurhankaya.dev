@@ -33,7 +33,7 @@
             'dateModified' => \App\Support\Seo::contentLastModified([resource_path('content/portfolio.en.json'), resource_path('content/portfolio.tr.json'), resource_path('views/pages/home.blade.php')]),
         ]),
         \App\Support\StructuredData::person(),
-        \App\Support\StructuredData::monaAgency(),
+        \App\Support\StructuredData::monafy(),
         \App\Support\StructuredData::website(),
     ) !!}
 @endpush

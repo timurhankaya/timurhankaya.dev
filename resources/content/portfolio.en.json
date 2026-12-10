@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Timurhan Kaya — Software & AI Developer",
-    "description": "Timurhan Kaya is a Software & AI Developer in Istanbul and co-founder of Mona Agency, the agency behind Monafy. Product architecture and AI integrations."
+    "description": "Timurhan Kaya is a Software & AI Developer in Istanbul and a co-founder of Monafy. Product architecture and AI integrations."
   },
   "cv": {
     "role": "Software & AI Developer",
@@ -117,13 +117,13 @@
   },
   "sidecard": {
     "now_title": "Now",
-    "now_body": "Software developer at Wingie Enuygun Group and co-founder of Mona Agency, the agency behind Monafy."
+    "now_body": "Software developer at Wingie Enuygun Group and co-founder of Monafy."
   },
   "about": {
     "title": "About",
     "lead": "",
     "p1": "I’ve built software for insurance, finance, e-commerce and SaaS since 2019. My work has ranged from preparing new products for launch to improving systems already in use.",
-    "p2": "I build insurance products at Wingie Enuygun Group. As a co-founder of Mona Agency, I design the architecture and lead development of Monafy, with AI-assisted research tools covering Turkish and US stock markets.",
+    "p2": "I build insurance products at Wingie Enuygun Group. As a co-founder of Monafy, I design the architecture and lead development for AI-assisted research tools covering Turkish and US stock markets.",
     "interests": "Interests & Hobbies",
     "hobbies": [
       "Volleyball",
@@ -236,14 +236,13 @@
       },
       {
         "role": "Co-founder",
-        "company": "Mona Agency",
+        "company": "Monafy",
         "meta": "",
         "period": "2025 - Present",
         "bullets": [
-          "Build products in finance, product analytics and consumer apps",
-          "Design product architecture across web, mobile and backend, and lead development",
-          "Design and build AI-powered features in products such as Monafy and ADEM",
-          "Set up agent-driven development workflows and verify quality before release"
+          "Designing product flows and architecture for a platform with market data, market reports and an AI assistant for Turkish and US stock markets",
+          "Designed and built ADEM, a digital teammate that carries out development work",
+          "Directing development through ADEM and verifying the work before release"
         ]
       },
       {

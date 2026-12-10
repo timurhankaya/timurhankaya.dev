@@ -190,13 +190,13 @@ it('gives every logo a width and height', function () {
     }
 });
 
-it('names the site, ties Mona Agency and Monafy to their co-founder and credits articles by name', function () {
+it('names the site, ties Monafy to its co-founder and credits articles by name', function () {
     portfolioPost(['slug' => 'schema-article']);
     $home = collect(ldNodes($this->get('/tr')->assertOk()->getContent()));
     $article = collect(ldNodes($this->get('/writing/schema-article')->assertOk()->getContent()))->firstWhere('@type', 'BlogPosting');
 
     expect($home->firstWhere('@type', 'WebSite')['alternateName'])->toContain('tkaya')
-        ->and($home->firstWhere('@type', 'Organization'))->toMatchArray(['name' => 'Mona Agency', 'brand' => ['@type' => 'Brand', 'name' => 'Monafy', 'url' => 'https://monafy.com'], 'founder' => ['@id' => StructuredData::personId()]])
+        ->and($home->firstWhere('@type', 'Organization'))->toMatchArray(['name' => 'Monafy', 'url' => 'https://monafy.com', 'founder' => ['@id' => StructuredData::personId()]])
         ->and($home->firstWhere('@type', 'ProfilePage')['name'])->toBe('Timurhan Kaya — Software & AI Developer')
         ->and($article['author'])->toMatchArray(['@id' => StructuredData::personId(), 'name' => 'Timurhan Kaya']);
 });

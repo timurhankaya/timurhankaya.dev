@@ -196,7 +196,7 @@ return [
     'writing_empty' => 'Henüz yayınlanmış bir yazı yok.',
     'writing_empty_link' => 'Case study\'lere göz at',
     'breadcrumb' => 'Sayfa yolu',
-    'llms_intro' => 'Timurhan Kaya, İstanbul’da çalışan bir Software & AI Developer. Mona Agency’nin kurucu ortağı olarak Monafy’nin ürün mimarisi ve geliştirmesi üzerinde çalışıyor.',
+    'llms_intro' => 'Timurhan Kaya, İstanbul’da çalışan bir Software & AI Developer. Monafy’nin kurucu ortağı olarak ürün mimarisi ve geliştirme üzerinde çalışıyor.',
     'llms_writing' => 'Yazılar',
     'llms_cases' => 'Case study',
     'llms_projects' => 'Projeler',
