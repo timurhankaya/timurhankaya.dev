@@ -1,7 +1,7 @@
 @php
     $gamesUrl = \App\Support\Seo::route('games.index');
     $imposterUrl = \App\Support\Seo::route('games.imposter.index');
-    $vampireUrl = \App\Support\Seo::route('games.vampire.index');
+    $vampireUrl = \App\Support\Games\GamesHost::vampireUrl();
     $seo = [
         'title' => __('games.metaTitle'),
         'description' => __('games.metaDescription'),

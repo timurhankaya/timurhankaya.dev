@@ -38,6 +38,8 @@ return [
     'all_games' => 'All games',
     'imposter' => 'Share clues without revealing the secret word. The Imposter has to blend in without knowing it. Discuss the clues, then vote on who is bluffing.',
     'vampire' => 'Hidden roles act at night. During the day, the village discusses suspects and votes to find the vampires. The game runs the night phase without a moderator.',
+    'games_host' => ':game now has its own site, tkaya Games. Rooms and rules are there.',
+    'games_host_cta' => 'Open tkaya Games',
     'multiplayer' => 'Multiplayer, in your browser',
     'contact' => 'Write to me.',
     'contact_intro' => 'Get in touch about a project, a job opportunity or a question.',

@@ -4,9 +4,11 @@ namespace App\Livewire\Games\Vampire;
 
 use App\Enums\VampireRole;
 use App\Enums\VampireRoomStatus;
+use App\Livewire\Games\Concerns\MovedToGamesHost;
 use App\Livewire\Games\Concerns\WithLocalSimulation;
 use App\Services\Vampire\VampireRoomService;
 use App\Support\GameIdentity;
+use App\Support\Games\GamesHost;
 use App\Support\Games\VampireRoomPresenter;
 use App\Support\Seo;
 use Illuminate\View\View;
@@ -16,6 +18,7 @@ use Livewire\Component;
 
 class Room extends Component
 {
+    use MovedToGamesHost;
     use WithLocalSimulation;
 
     #[Locked]
@@ -551,6 +554,11 @@ class Room extends Component
     public function closePlayers(): void
     {
         $this->showPlayers = false;
+    }
+
+    protected function gamesHostUrl(): string
+    {
+        return GamesHost::vampireUrl($this->roomCode);
     }
 
     public function render(): View

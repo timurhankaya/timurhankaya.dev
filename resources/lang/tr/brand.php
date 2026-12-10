@@ -38,6 +38,8 @@ return [
     'all_games' => 'Tüm oyunlar',
     'imposter' => 'Kelimeyi açık etmeden ipuçları verin. Imposter kelimeyi bilmiyor ve rolünü gizlemeye çalışıyor. Birbirinizi dinleyin, tartışın ve oy verin.',
     'vampire' => 'Gizli roller gece devreye girer. Gündüz köy, şüphelileri tartışır ve vampirleri bulmak için oy verir. Geceyi oyun yönetir, moderatör gerekmez.',
+    'games_host' => ':game artık kendi sitesinde: tkaya Games. Odalar ve kurallar orada.',
+    'games_host_cta' => 'tkaya Games’i aç',
     'multiplayer' => 'Çok oyunculu, tarayıcıda',
     'contact' => 'Bana yaz.',
     'contact_intro' => 'Projeler, iş fırsatları ve sorular için bana ulaşabilirsin.',

@@ -38,7 +38,7 @@
             <dl><div><dt>{{ __('brand.case_role') }}</dt><dd>{{ $post->caseRole() }}</dd></div>@if (filled($meta['period'] ?? null))<div><dt>{{ __('brand.case_year') }}</dt><dd>{{ $meta['period'] }}</dd></div>@endif<div><dt>{{ __('brand.case_tools') }}</dt><dd>{{ implode(' / ', $meta['technologies'] ?? []) }}</dd></div></dl>
             @if ($meta['url'] ?? null)<a class="brand-text-link" href="{{ $meta['url'] }}" target="_blank" rel="noopener noreferrer">{{ __('brand.visit') }} <x-arrow /></a>@endif
             @if ($links)<div class="brand-case-links"><p class="brand-label">{{ __('brand.case_links') }}</p>@foreach ($links as $link)<a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer"><span>{{ $link['label'] }}</span><x-arrow /></a>@endforeach</div>@endif
-            @if (in_array($post->project_key, ['word-imposter', 'vampir-koylu'], true))<a class="brand-button" href="{{ \App\Support\Seo::route($post->project_key === 'word-imposter' ? 'games.imposter.index' : 'games.vampire.index') }}">{{ __('brand.play') }} <x-arrow /></a>@endif
+            @if (in_array($post->project_key, ['word-imposter', 'vampir-koylu'], true))<a class="brand-button" href="{{ $post->project_key === 'word-imposter' ? \App\Support\Seo::route('games.imposter.index') : \App\Support\Games\GamesHost::vampireUrl() }}">{{ __('brand.play') }} <x-arrow /></a>@endif
         </aside>
         <article class="brand-prose brand-case-article">{!! $articleHtml !!}</article>
     </div>

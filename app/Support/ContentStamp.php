@@ -13,14 +13,17 @@ final class ContentStamp
     /** Overrides the stamp file (tests point this at a temporary file). */
     public static ?string $path = null;
 
-    /** @param  list<string>  $paths */
-    public static function lastChanged(string $key, array $paths): ?Carbon
+    /**
+     * @param  list<string>  $paths
+     * @param  list<string>  $state  settings that change the page without changing its files (empty: files only)
+     */
+    public static function lastChanged(string $key, array $paths, array $state = []): ?Carbon
     {
         $files = array_values(array_filter($paths, 'is_file'));
         if ($files === []) {
             return null;
         }
-        $hash = sha1(implode("\0", array_map(fn (string $file): string => (string) sha1_file($file), $files)));
+        $hash = sha1(implode("\0", [...array_map(fn (string $file): string => (string) sha1_file($file), $files), ...$state]));
         $store = self::$path ?? storage_path('app/private/content-stamps.json');
         $stamps = is_file($store) ? (json_decode((string) file_get_contents($store), true) ?: []) : [];
 

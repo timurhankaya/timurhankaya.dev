@@ -1,6 +1,15 @@
 <?php
 
 return [
+    // The origin of the separate games site (no trailing slash needed).
+    'host' => env('GAMES_HOST', 'https://games.timurhankaya.dev'),
+
+    'vampire' => [
+        // Turn on once the games host serves Vampir Köylü: this site then redirects every Vampire address there and
+        // links there instead. Off keeps the game here; turning it back off restores that.
+        'moved' => (bool) env('GAMES_VAMPIRE_MOVED', false),
+    ],
+
     'imposter' => [
         'limits' => [
             // Rooms one visitor (address) may create per hour from the website; a party behind one router shares it.

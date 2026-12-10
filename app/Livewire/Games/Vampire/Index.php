@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Games\Vampire;
 
+use App\Livewire\Games\Concerns\MovedToGamesHost;
 use App\Services\Vampire\VampireRoomService;
 use App\Support\GameIdentity;
+use App\Support\Games\GamesHost;
 use App\Support\Seo;
 use Illuminate\View\View;
 use Livewire\Attributes\On;
@@ -11,6 +13,8 @@ use Livewire\Component;
 
 class Index extends Component
 {
+    use MovedToGamesHost;
+
     public string $roomCode = '';
 
     public string $createPassword = '';
@@ -87,6 +91,11 @@ class Index extends Component
     private function playerSessionKey(string $code): string
     {
         return 'vampire.player.'.$code;
+    }
+
+    protected function gamesHostUrl(): string
+    {
+        return GamesHost::vampireUrl();
     }
 
     public function render(): View

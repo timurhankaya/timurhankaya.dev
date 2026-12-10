@@ -159,13 +159,14 @@ final class Seo
      * Lets hub pages (home, listings) report a lastmod that tracks real content changes, not deploys.
      *
      * @param  list<string>  $paths
+     * @param  list<string>  $state  settings that change the page without changing its files
      */
-    public static function contentLastModified(array $paths = [], bool $includePosts = true): ?string
+    public static function contentLastModified(array $paths = [], bool $includePosts = true, array $state = []): ?string
     {
         $paths = array_values(array_filter($paths, 'is_string'));
         // Keyed by project-relative paths: release directories change on every deploy.
         $key = sha1(implode('|', array_map(fn (string $path): string => str_replace(base_path(), '', $path), $paths)));
-        $candidates = collect([ContentStamp::lastChanged($key, $paths)])->filter();
+        $candidates = collect([ContentStamp::lastChanged($key, $paths, $state)])->filter();
         if ($includePosts && ($latest = Post::published()->max('updated_at'))) {
             $candidates->push(Carbon::parse($latest));
         }

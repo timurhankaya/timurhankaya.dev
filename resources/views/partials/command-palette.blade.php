@@ -1,6 +1,7 @@
 @php
     use App\Enums\PostType;
     use App\Support\Anchors;
+    use App\Support\Games\GamesHost;
     use App\Support\Seo;
 
     $path = fn (string $url): string => (parse_url($url, PHP_URL_PATH) ?: '/').(parse_url($url, PHP_URL_FRAGMENT) ? '#'.parse_url($url, PHP_URL_FRAGMENT) : '');
@@ -10,7 +11,7 @@
         ['url' => Anchors::home('about'), 'label' => __('brand.about_label')],
         ['url' => Seo::route('games.index'), 'label' => __('portfolio.nav.games')],
         ['url' => Seo::route('games.imposter.index'), 'label' => __('imposter.title'), 'search' => __('portfolio.nav.games'), 'icon' => 'imposter'],
-        ['url' => Seo::route('games.vampire.index'), 'label' => __('vampire.title'), 'search' => __('portfolio.nav.games'), 'icon' => 'moon'],
+        ['url' => GamesHost::vampireUrl(), 'label' => __('vampire.title'), 'search' => __('portfolio.nav.games'), 'icon' => 'moon'],
         ['url' => Anchors::home('work-together'), 'label' => __('brand.work_together_nav')],
         ['url' => Anchors::home('experience'), 'label' => __('portfolio.nav.experience')],
         ['url' => Seo::route('contact'), 'label' => __('portfolio.nav.contact')],
