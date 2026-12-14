@@ -81,9 +81,35 @@ class Post extends Model
             ->values()->all();
     }
 
+    /**
+     * Posts the public may see: published, and only while posts are public. Sitemap, feed, llms.txt and
+     * IndexNow use this, never the viewer, because those responses are cached publicly.
+     */
     public function scopePublished(Builder $query): Builder
     {
+        return $query->live()->when(! self::arePublic(), fn (Builder $query) => $query->whereRaw('1 = 0'));
+    }
+
+    /** Published posts, whether or not posts are public at the moment. */
+    public function scopeLive(Builder $query): Builder
+    {
         return $query->whereNotNull('published_at')->where('published_at', '<=', now());
+    }
+
+    /** Published posts the current viewer may open: everyone while posts are public, otherwise admins only. */
+    public function scopeVisible(Builder $query): Builder
+    {
+        return self::viewerCanSee() ? $query->live() : $query->whereRaw('1 = 0');
+    }
+
+    public static function arePublic(): bool
+    {
+        return (bool) config('publishing.posts_public');
+    }
+
+    public static function viewerCanSee(): bool
+    {
+        return self::arePublic() || auth()->user()?->is_admin === true;
     }
 
     /** Canonical slugs and the permanent, original content key share one reserved namespace. */
@@ -110,7 +136,7 @@ class Post extends Model
     /** Published case studies of one project, in reading order. */
     public function scopeSeries(Builder $query, string $projectKey): Builder
     {
-        return $query->published()->where('type', PostType::CaseStudy)->where('project_key', $projectKey)
+        return $query->visible()->where('type', PostType::CaseStudy)->where('project_key', $projectKey)
             ->orderBy('sort_order')->orderBy('published_at')->orderBy('id');
     }
 

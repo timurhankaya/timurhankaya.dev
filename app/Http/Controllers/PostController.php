@@ -24,7 +24,7 @@ class PostController extends Controller
             return redirect(Seo::route($target, $request->except(['type', 'lang', 'project'])), 301);
         }
 
-        $posts = Post::published()->where('type', PostType::Article)->latest('published_at')->paginate(10);
+        $posts = Post::visible()->where('type', PostType::Article)->latest('published_at')->paginate(10);
         abort_if($posts->currentPage() > max(1, $posts->lastPage()), 404);
 
         return view('pages.blog.index', [
@@ -40,7 +40,7 @@ class PostController extends Controller
         }
 
         $order = collect(ProjectCatalog::STORY_ORDER)->map(fn (string $key, int $i): string => 'WHEN ? THEN '.$i)->implode(' ');
-        $posts = Post::published()->where('type', PostType::CaseStudy)
+        $posts = Post::visible()->where('type', PostType::CaseStudy)
             ->orderByRaw('CASE project_key '.$order.' ELSE '.count(ProjectCatalog::STORY_ORDER).' END', ProjectCatalog::STORY_ORDER)
             ->orderBy('sort_order')->orderBy('published_at')->orderBy('id')->paginate(24);
         abort_if($posts->currentPage() > max(1, $posts->lastPage()), 404);
@@ -75,7 +75,7 @@ class PostController extends Controller
         if ($request->boolean('draft')) {
             return app(PreviewPostController::class)->bySlug($request, $slug, $content);
         }
-        $post = Post::published()->withPublicSlug($slug)->firstOrFail();
+        $post = Post::visible()->withPublicSlug($slug)->firstOrFail();
         if ($post->type === PostType::CaseStudy || $slug !== $post->publicSlug()) {
             return redirect($post->publicUrl(), 301);
         }
@@ -88,7 +88,7 @@ class PostController extends Controller
         if ($request->boolean('draft')) {
             return app(PreviewPostController::class)->bySlug($request, $slug, $content, PostType::CaseStudy);
         }
-        $post = Post::published()->where('type', PostType::CaseStudy)->withPublicSlug($slug)->firstOrFail();
+        $post = Post::visible()->where('type', PostType::CaseStudy)->withPublicSlug($slug)->firstOrFail();
         if ($slug !== $post->publicSlug()) {
             return redirect($post->publicUrl(), 301);
         }
@@ -97,8 +97,8 @@ class PostController extends Controller
         return view('pages.case-study', [
             'post' => $post,
             'series' => $series,
-            'writing' => $post->project_key ? Post::published()->where('type', PostType::Article)->where('project_key', $post->project_key)->latest('published_at')->limit(3)->get() : collect(),
-            'related' => Post::published()->where('type', PostType::CaseStudy)->whereNotIn('id', $series->pluck('id')->push($post->id)->all())
+            'writing' => $post->project_key ? Post::visible()->where('type', PostType::Article)->where('project_key', $post->project_key)->latest('published_at')->limit(3)->get() : collect(),
+            'related' => Post::visible()->where('type', PostType::CaseStudy)->whereNotIn('id', $series->pluck('id')->push($post->id)->all())
                 ->orderBy('sort_order')->latest('published_at')->limit(2)->get(),
             ...$content->prepare($post),
         ]);

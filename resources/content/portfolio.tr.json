@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Timurhan Kaya — Software & AI Developer",
-    "description": "Timurhan Kaya: İstanbul’da Software & AI Developer, Monafy kurucu ortağı. Ürün mimarisi ve yapay zekâ entegrasyonları."
+    "description": "Timurhan Kaya: İstanbul’da AI ajanlarıyla ürün geliştiren Software & AI Developer. Ürün mimarisi, yapay zekâ entegrasyonları ve canlı sistemler."
   },
   "cv": {
     "role": "Software & AI Developer",
@@ -97,9 +97,9 @@
     "kicker": "ürün geliştir · bağlamı tasarla · sonucu doğrula",
     "greeting": "Merhaba, ben",
     "name": "Timurhan Kaya",
-    "title": "Software & AI Developer · Kurucu ortak",
+    "title": "Software & AI Developer",
     "titles": [
-      "Software & AI Developer · Kurucu ortak",
+      "Software & AI Developer",
       "AI ajanlarıyla ürün geliştirme",
       "Prompt ve context engineering"
     ],
@@ -111,19 +111,19 @@
     "loc_label": "Konum",
     "loc_value": "İstanbul, Türkiye",
     "role_label": "Rol",
-    "role_value": "Software & AI Developer · Kurucu ortak",
+    "role_value": "Software & AI Developer",
     "exp_label": "Deneyim",
     "exp_value": ":years+ yıl"
   },
   "sidecard": {
     "now_title": "Şu an",
-    "now_body": "Wingie Enuygun Group’ta yazılım geliştiriciyim ve Monafy’nin kurucu ortağıyım."
+    "now_body": "Wingie Enuygun Group’ta yazılım geliştiriciyim, Monafy’de Software & AI Developer olarak çalışıyorum."
   },
   "about": {
     "title": "Hakkımda",
     "lead": "",
-    "p1": "2019’dan bu yana finans, sigorta, e-ticaret ve SaaS alanlarında canlı ortamda çalışan yazılımlar geliştiriyorum. Wingie Enuygun Group’ta sigorta ürünleri için web uygulamaları geliştiriyor, ödeme ve sigorta şirketi API’lerini entegre ediyor, şirketin AI-DLC çalışmalarına katkıda bulunuyorum.",
-    "p2": "Monafy’nin kurucu ortağı olarak iki ürünü baştan sona geliştirdim: Türkiye ve ABD borsaları için piyasa verisi platformu Monafy ve yapay zekâ kodlama ajanlarını yazılım teslim sürecinin tamamında yöneten ADEM. Monafy her gün ADEM üzerinden geliştiriliyor. Depo düzeyindeki talimatlar, bağımsız incelemeler, otomatik testler ve yayın öncesi kontroller, ajanların büyük bir kod tabanındaki çıktısını canlıya hazır tutuyor.",
+    "p1": "2019’dan bu yana finans, sigorta, e-ticaret ve SaaS alanlarında canlı ortamda çalışan yazılımlar geliştiriyorum: web uygulamaları, ödeme ve üçüncü taraf API entegrasyonları, ürünlerin içinde çalışan yapay zekâ özellikleri.",
+    "p2": "Ürünleri mimariden canlıya kadar baştan sona geliştiriyor, bunu yapay zekâ kodlama ajanlarıyla yapıyorum. Depo düzeyindeki talimatlar, bağımsız incelemeler, otomatik testler ve yayın öncesi kontroller, ajanların büyük kod tabanlarındaki çıktısını canlıya hazır tutuyor.",
     "interests": "İlgi Alanları & Hobiler",
     "hobbies": [
       "Voleybol",
@@ -235,7 +235,7 @@
         ]
       },
       {
-        "role": "Kurucu Ortak",
+        "role": "Software & AI Developer",
         "company": "Monafy",
         "meta": "",
         "period": "2025 - Şu An",
@@ -314,7 +314,7 @@
             "badge": "Dijital ekip arkadaşı",
             "year": "2026–",
             "context": "founder",
-            "context_label": "Kurucu ortak"
+            "context_label": "Software & AI Developer"
           },
           {
             "name": "Enuygun Sigorta",
@@ -378,7 +378,7 @@
             "badge": "FinTech",
             "year": "2025–",
             "context": "founder",
-            "context_label": "Kurucu ortak",
+            "context_label": "Software & AI Developer",
             "key": "monafy"
           }
         ]

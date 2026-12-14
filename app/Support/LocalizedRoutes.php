@@ -88,7 +88,7 @@ final class LocalizedRoutes
         $match = self::match($path);
         if ($match !== null) {
             if (isset($match['parameters']['slug'])) {
-                $post = Post::published()->withPublicSlug(rawurldecode($match['parameters']['slug']))->first();
+                $post = Post::visible()->withPublicSlug(rawurldecode($match['parameters']['slug']))->first();
                 if ($post) {
                     $match['name'] = $post->type === PostType::CaseStudy ? 'case-studies.show' : 'blog.show';
                     $match['parameters']['slug'] = $post->publicSlug($locale);

@@ -10,19 +10,19 @@ uses(RefreshDatabase::class);
 
 beforeEach(fn () => Cache::flush());
 
-it('describes current work and Monafy without a hobby paragraph', function () {
+it('describes the work without product or employer names and without a hobby paragraph', function () {
     $en = $this->get('/')->assertOk()->getContent();
     $tr = $this->get('/tr')->assertOk()->getContent();
 
     $trAbout = Str::betweenFirst($tr, '<div class="brand-about-copy">', '<div id="skills"');
     $enAbout = Str::betweenFirst($en, '<div class="brand-about-copy">', '<div id="skills"');
 
-    expect($trAbout)->toContain('Monafy’nin kurucu ortağı olarak iki ürünü baştan sona geliştirdim')->toContain('Monafy her gün ADEM üzerinden geliştiriliyor.')
+    expect($trAbout)->toContain('Ürünleri mimariden canlıya kadar baştan sona geliştiriyor')->not->toContain('kurucu ortağı')->not->toContain('Monafy')->not->toContain('ADEM')->not->toContain('Enuygun')
         ->not->toContain('%0,01')->not->toContain('Cloudflare')
-        ->toContain('Wingie Enuygun Group’ta sigorta ürünleri için web uygulamaları geliştiriyor')->not->toContain('İş dışında da üretmeyi seviyorum')
+        ->toContain('2019’dan bu yana finans, sigorta, e-ticaret ve SaaS')->not->toContain('İş dışında da üretmeyi seviyorum')
         ->not->toContain('finansal veri ve yapay zekâyla çalıştım')->not->toContain('arkadaşlarımla oynamak için yaptığım oyunlar')
-        ->and($enAbout)->toContain('As a co-founder of Monafy, I built two products end to end')->toContain('Monafy is developed through ADEM every day.')->not->toContain('0.01%')
-        ->toContain('At Wingie Enuygun Group, I develop web applications for insurance products')->not->toContain('I like making things outside work')
+        ->and($enAbout)->toContain('I take products end to end, from architecture to production')->not->toContain('co-founder')->not->toContain('Monafy')->not->toContain('ADEM')->not->toContain('Enuygun')->not->toContain('0.01%')
+        ->toContain('since 2019: web applications, payment and third-party API integrations')->not->toContain('I like making things outside work')
         ->not->toContain('Away from the screen');
     expect(substr_count($trAbout, '<p>'))->toBe(2)->and(substr_count($enAbout, '<p>'))->toBe(2);
 });
@@ -125,7 +125,7 @@ it('keeps the site copy short and plain', function () {
         ->and(Str::betweenFirst($en, '<p class="brand-hero-intro">', '</p>'))->toBe('Hi, I’m Timurhan. I build software products and AI systems.');
 
     expect($tr)->toContain('Bir fikri ürüne dönüştürmek.')
-        ->toContain('Monafy’nin kurucu ortağı olarak')
+        ->toContain('yapay zekâ kodlama ajanlarıyla yapıyorum')
         ->toContain('Web teknolojilerindeki gelişmeleri ve yapay zekânın ürün geliştirmeyi nasıl değiştirdiğini takip ediyorum.')
         ->toContain('Bir ürünün günlük kullanımını ve zaman içinde nasıl geliştirileceğini birlikte düşünürüm.')
         ->toContain('Derin düşünme')->toContain('İnce işçilik')
@@ -135,7 +135,7 @@ it('keeps the site copy short and plain', function () {
         ->not->toContain('Ürünü bir bütün olarak düşünürüm.')->not->toContain('sahada, su altında')
         ->not->toContain('Kod · Ürün · Merak')->not->toContain('beni en çok heyecanlandıran')
         ->not->toContain('arkasındaki case study')
-        ->and($en)->toContain('Turning an idea into a product.')->toContain('As a co-founder of Monafy,')
+        ->and($en)->toContain('Turning an idea into a product.')->toContain('build them with AI coding agents')
         ->toContain('I follow developments in web technology and how AI is changing the way products are built.')
         ->toContain('Deep thinking')->toContain('Careful craft')
         ->not->toContain('Careful engineering, lasting products.')

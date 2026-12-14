@@ -149,10 +149,10 @@ it('protects draft preview from guests and ordinary users in every environment',
     $this->get('/writing/'.$draft->slug)->assertNotFound();
 });
 
-it('publishes a co-founder case study and labels it in both languages', function () {
+it('publishes a Monafy case study and labels the role in both languages', function () {
     $post = caseStudy(['slug' => 'founder-story', 'case_meta' => ['project_name' => 'Monafy', 'context' => 'founder', 'period' => '2025–']]);
 
     expect($post->fresh()->published_at)->not->toBeNull();
-    $this->get('/case-studies/founder-story')->assertOk()->assertSee('Co-founder');
-    $this->get('/tr/vaka-incelemeleri/founder-story')->assertOk()->assertSee('Kurucu ortak');
+    $this->get('/case-studies/founder-story')->assertOk()->assertSee('Software &amp; AI Developer', false)->assertDontSee('Co-founder');
+    $this->get('/tr/vaka-incelemeleri/founder-story')->assertOk()->assertSee('Software &amp; AI Developer', false)->assertDontSee('Kurucu ortak');
 });

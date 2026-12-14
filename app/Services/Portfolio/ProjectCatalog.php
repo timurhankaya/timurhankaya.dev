@@ -33,7 +33,7 @@ final class ProjectCatalog
     /** The address of a project's first published case study, or null until one is published (the seeder runs separately from a deploy). */
     public function caseStudyUrl(string $key, ?string $locale = null): ?string
     {
-        $story = Post::published()->where('type', PostType::CaseStudy)->where('project_key', $key)
+        $story = Post::visible()->where('type', PostType::CaseStudy)->where('project_key', $key)
             ->orderBy('sort_order')->orderBy('published_at')->orderBy('id')->first();
 
         return $story?->publicUrl($locale ?? app()->getLocale());

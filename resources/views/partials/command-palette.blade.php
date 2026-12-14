@@ -18,10 +18,10 @@
     ];
     // Every published story is searchable by title, listed under its own page: articles newest first,
     // case studies in the same project order as the case-study page.
-    $posts = \App\Models\Post::published()->latest('published_at')->orderBy('id')->get()->groupBy(fn ($post) => $post->type->value);
+    $posts = \App\Models\Post::visible()->latest('published_at')->orderBy('id')->get()->groupBy(fn ($post) => $post->type->value);
     $story = fn ($post, string $kind) => ['url' => $post->publicUrl(), 'label' => $post->text('title'), 'hint' => $kind, 'sub' => true];
     $order = array_flip(\App\Services\Portfolio\ProjectCatalog::STORY_ORDER);
-    $writing = [
+    $writing = ! \App\Models\Post::viewerCanSee() ? [] : [
         ['url' => Seo::route('blog.index'), 'label' => __('brand.blog'), 'search' => __('brand.writing_menu')],
         ...$posts->get(PostType::Article->value, collect())->map(fn ($post) => $story($post, __('brand.blog'))),
         ['url' => Seo::route('case-studies.index'), 'label' => __('brand.case_type'), 'search' => __('brand.writing_menu')],
@@ -42,7 +42,7 @@
         </label>
 
         <div class="brand-palette-list">
-            @foreach ([__('portfolio.command_palette.navigate') => $navigate, __('brand.writing_menu') => $writing] as $group => $commands)
+            @foreach (array_filter([__('portfolio.command_palette.navigate') => $navigate, __('brand.writing_menu') => $writing]) as $group => $commands)
                 <p class="brand-palette-group">{{ $group }}</p>
                 <div data-command-palette-list>
                     @foreach ($commands as $command)

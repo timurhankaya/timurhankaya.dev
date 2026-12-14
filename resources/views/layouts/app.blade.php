@@ -8,7 +8,7 @@
         <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
         <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
         <link rel="manifest" href="{{ url('/site.webmanifest') }}">
-        <link rel="alternate" type="application/rss+xml" title="{{ __('brand.feed_title') }}" href="{{ \App\Support\Seo::route('feed') }}">
+        @if (\App\Models\Post::arePublic())<link rel="alternate" type="application/rss+xml" title="{{ __('brand.feed_title') }}" href="{{ \App\Support\Seo::route('feed') }}">@endif
 
         @php
             $pageTitle = trim($__env->yieldContent('title', \App\Support\Seo::siteName()));

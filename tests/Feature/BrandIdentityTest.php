@@ -5,9 +5,9 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('presents the same title and a localized co-founder identity', function () {
-    $this->get('/')->assertOk()->assertSee('Software &amp; AI Developer', false)->assertSee('Co-founder');
-    $this->get('/tr')->assertOk()->assertSee('Software &amp; AI Developer', false)->assertSee('Kurucu ortak');
+it('presents the same title without a founder identity', function () {
+    $this->get('/')->assertOk()->assertSee('Software &amp; AI Developer', false)->assertDontSee('Co-founder')->assertDontSee('CTO');
+    $this->get('/tr')->assertOk()->assertSee('Software &amp; AI Developer', false)->assertDontSee('Kurucu ortak')->assertDontSee('kurucu ortağı');
     expect(StructuredData::person('en')['jobTitle'])->toBe('Software & AI Developer')
         ->and(StructuredData::person('tr')['jobTitle'])->toBe('Software & AI Developer');
 });

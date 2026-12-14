@@ -13,7 +13,8 @@
     ];
     $after = [[\App\Support\Anchors::home('work-together'), __('brand.work_together_nav')]];
     // Blog and case studies are two separate pages, grouped under one "Writing" menu.
-    $writing = [
+    // Hidden while posts are private, except for admins (the page itself is never cached).
+    $writing = ! \App\Models\Post::viewerCanSee() ? [] : [
         [\App\Support\Seo::route('blog.index'), __('brand.blog'), __('brand.blog_hint'), request()->routeIs('*.blog.*')],
         [\App\Support\Seo::route('case-studies.index'), __('brand.case_type'), __('brand.case_hint'), request()->routeIs('*.case-studies.*')],
     ];
@@ -24,12 +25,14 @@
         <a href="{{ $homeUrl }}" class="brand-logo" aria-label="tkaya. — Timurhan Kaya, {{ __('portfolio.nav.home') }}">tkaya<span>.</span></a>
         <nav class="brand-nav-links" aria-label="{{ __('brand.navigation') }}">
             @foreach ($before as [$url, $label])<a href="{{ $url }}">{{ $label }}</a>@endforeach
+            @if ($writing)
             <div class="brand-nav-group" data-nav-menu @if ($writingCurrent) data-current @endif>
                 <button class="brand-nav-trigger" type="button" aria-expanded="false" aria-controls="brand-writing-menu">{{ __('brand.writing_menu') }}<svg class="brand-nav-chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></button>
                 <div id="brand-writing-menu" class="brand-nav-panel">
                     @foreach ($writing as [$url, $label, $hint, $active])<a href="{{ $url }}" @if ($active) aria-current="page" @endif><span class="brand-nav-panel-title">{{ $label }} <x-arrow /></span><span class="brand-nav-panel-hint">{{ $hint }}</span></a>@endforeach
                 </div>
             </div>
+            @endif
             @foreach ($after as [$url, $label])<a href="{{ $url }}">{{ $label }}</a>@endforeach
         </nav>
         <div class="brand-nav-actions">
@@ -42,7 +45,7 @@
     <div id="brand-mobile-menu" class="brand-mobile-menu hidden" data-mobile-nav>
         <nav aria-label="{{ __('brand.navigation') }}">
             @foreach ($before as [$url, $label])<a href="{{ $url }}">{{ $label }} <x-arrow /></a>@endforeach
-            <p class="brand-mobile-group">{{ __('brand.writing_menu') }}</p>
+            @if ($writing)<p class="brand-mobile-group">{{ __('brand.writing_menu') }}</p>@endif
             @foreach ($writing as [$url, $label, $hint, $active])<a class="brand-mobile-sub" href="{{ $url }}" @if ($active) aria-current="page" @endif>{{ $label }} <x-arrow /></a>@endforeach
             @foreach ($after as [$url, $label])<a href="{{ $url }}">{{ $label }} <x-arrow /></a>@endforeach
             <a href="{{ \App\Support\Anchors::home('experience') }}">{{ __('portfolio.nav.experience') }} <x-arrow /></a>

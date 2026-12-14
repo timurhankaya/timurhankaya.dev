@@ -58,9 +58,12 @@ final class Seo
             ? $locale
             : self::currentLocale();
 
+        // Writing is only promised while it is public (config/publishing.php).
+        $posts = Post::arePublic();
+
         return $resolvedLocale === 'tr'
-            ? 'Timurhan Kaya, İstanbul’da '.self::JOB_TITLE.', Monafy’nin kurucu ortağı. Projeler, teknik yazılar ve vaka incelemeleri.'
-            : 'Timurhan Kaya, '.self::JOB_TITLE.' in Istanbul and a co-founder of Monafy. Projects, technical articles and case studies.';
+            ? 'Timurhan Kaya, İstanbul’da '.self::JOB_TITLE.'. '.($posts ? 'Projeler, teknik yazılar ve vaka incelemeleri.' : 'Ürün mimarisi, yapay zekâ entegrasyonları ve projeler.')
+            : 'Timurhan Kaya, '.self::JOB_TITLE.' in Istanbul. '.($posts ? 'Projects, technical articles and case studies.' : 'Product architecture, AI integrations and projects.');
     }
 
     /**

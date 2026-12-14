@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Timurhan Kaya — Software & AI Developer",
-    "description": "Timurhan Kaya is a Software & AI Developer in Istanbul and a co-founder of Monafy. Product architecture and AI integrations."
+    "description": "Timurhan Kaya is a Software & AI Developer in Istanbul, building products with AI agents. Product architecture, AI integrations and production systems."
   },
   "cv": {
     "role": "Software & AI Developer",
@@ -97,9 +97,9 @@
     "kicker": "build products · design context · verify outcomes",
     "greeting": "Hi, I'm",
     "name": "Timurhan Kaya",
-    "title": "Software & AI Developer · Co-founder",
+    "title": "Software & AI Developer",
     "titles": [
-      "Software & AI Developer · Co-founder",
+      "Software & AI Developer",
       "Building products with AI agents",
       "Prompt and context engineering"
     ],
@@ -111,19 +111,19 @@
     "loc_label": "Location",
     "loc_value": "Istanbul, Turkey",
     "role_label": "Role",
-    "role_value": "Software & AI Developer · Co-founder",
+    "role_value": "Software & AI Developer",
     "exp_label": "Experience",
     "exp_value": ":years+ yrs"
   },
   "sidecard": {
     "now_title": "Now",
-    "now_body": "Software developer at Wingie Enuygun Group and co-founder of Monafy."
+    "now_body": "Software developer at Wingie Enuygun Group and Software & AI Developer at Monafy."
   },
   "about": {
     "title": "About",
     "lead": "",
-    "p1": "I’ve been building production software for finance, insurance, e-commerce and SaaS since 2019. At Wingie Enuygun Group, I develop web applications for insurance products, integrate payment and insurer APIs, and contribute to the company’s AI-DLC initiatives.",
-    "p2": "As a co-founder of Monafy, I built two products end to end: Monafy, a market data platform for Turkish and US stock markets, and ADEM, which orchestrates AI coding agents across the delivery lifecycle. Monafy is developed through ADEM every day. Repository-level instructions, independent reviews, automated tests and pre-release checks keep agent output production-ready on a large codebase.",
+    "p1": "I’ve been building production software for finance, insurance, e-commerce and SaaS since 2019: web applications, payment and third-party API integrations, and AI features inside real products.",
+    "p2": "I take products end to end, from architecture to production, and build them with AI coding agents. Repository-level instructions, independent reviews, automated tests and pre-release checks keep agent output production-ready on large codebases.",
     "interests": "Interests & Hobbies",
     "hobbies": [
       "Volleyball",
@@ -235,7 +235,7 @@
         ]
       },
       {
-        "role": "Co-founder",
+        "role": "Software & AI Developer",
         "company": "Monafy",
         "meta": "",
         "period": "2025 - Present",
@@ -314,7 +314,7 @@
             "badge": "Digital teammate",
             "year": "2026–",
             "context": "founder",
-            "context_label": "Co-founder"
+            "context_label": "Software & AI Developer"
           },
           {
             "name": "Enuygun Sigorta",
@@ -378,7 +378,7 @@
             "badge": "FinTech",
             "year": "2025–",
             "context": "founder",
-            "context_label": "Co-founder",
+            "context_label": "Software & AI Developer",
             "key": "monafy"
           }
         ]

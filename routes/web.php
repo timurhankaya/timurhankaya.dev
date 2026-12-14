@@ -6,6 +6,7 @@ use App\Http\Controllers\LlmsController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PreviewPostController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Middleware\PostsVisibility;
 use App\Models\Post;
 use App\Services\Portfolio\PortfolioContentService;
 use App\Services\Portfolio\PortfolioProjects;
@@ -52,10 +53,10 @@ foreach (Seo::supportedLocales() as $locale) {
             $register('games.'.$game.'.index', fn () => view('pages.games.'.$game.'.index'));
             $register('games.'.$game.'.room', fn (string $roomCode) => view('pages.games.'.$game.'.room', compact('roomCode')))->where('roomCode', '[A-Z0-9]{4,10}');
         }
-        $register('blog.index', [PostController::class, 'index']);
-        $register('blog.show', [PostController::class, 'show']);
-        $register('case-studies.index', [PostController::class, 'caseIndex']);
-        $register('case-studies.show', [PostController::class, 'caseShow']);
+        $register('blog.index', [PostController::class, 'index'])->middleware(PostsVisibility::class);
+        $register('blog.show', [PostController::class, 'show'])->middleware(PostsVisibility::class);
+        $register('case-studies.index', [PostController::class, 'caseIndex'])->middleware(PostsVisibility::class);
+        $register('case-studies.show', [PostController::class, 'caseShow'])->middleware(PostsVisibility::class);
         $register('llms', LlmsController::class);
         $register('feed', FeedController::class);
         $register('preview.typography', function () {
@@ -80,6 +81,8 @@ Route::get('/{legacyPath?}', function (?string $legacyPath = null) {
     $prefix = in_array($segments[0] ?? null, Seo::supportedLocales(), true) ? array_shift($segments) : null;
     $match = LocalizedRoutes::match(implode('/', $segments));
     abort_unless($match !== null, 404);
+    // Old writing and case-study paths must not redirect into pages that are hidden right now.
+    abort_if(str_starts_with($match['name'], 'blog.') || str_starts_with($match['name'], 'case-studies.') ? ! Post::viewerCanSee() : false, 404);
     if (isset($match['parameters']['slug'])) {
         abort_unless(Post::published()->withPublicSlug(rawurldecode($match['parameters']['slug']))->exists(), 404);
     }

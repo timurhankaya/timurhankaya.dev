@@ -31,7 +31,7 @@ class PostsTable
                     return match ($data['value'] ?? null) {
                         'draft' => $query->whereNull('published_at'),
                         'scheduled' => $query->where('published_at', '>', now()),
-                        'published' => $query->published(),
+                        'published' => $query->live(),
                         default => $query,
                     };
                 }),

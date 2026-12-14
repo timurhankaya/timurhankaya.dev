@@ -40,7 +40,7 @@ it('presents the developer role throughout the localized CV and its metadata', f
 
     preg_match_all('~<span class="exp-role">([^<]+)</span>~', $html, $roles);
     preg_match_all('~<div class="exp-company">([^<]+)</div>~', $html, $companies);
-    expect($roles[1])->toBe(array_column($content['experience']['items'], 'role'))
+    expect(array_map('html_entity_decode', $roles[1]))->toBe(array_column($content['experience']['items'], 'role'))
         ->and($companies[1])->toBe(array_column($content['experience']['items'], 'company'));
 
     $image = Seo::imageUrl('og-cv.png', $locale);
@@ -53,7 +53,7 @@ it('keeps the portfolio biography and CV skills summary distinct', function () {
         $content = json_decode(file_get_contents(resource_path("content/portfolio.{$locale}.json")), true, flags: JSON_THROW_ON_ERROR);
         $profile = $content['cv']['profile'];
         expect($this->get($path)->assertOk()->getContent())->toContain(e($content['about']['p2']));
-        expect($content['stats']['role_value'])->toContain($locale === 'en' ? 'Co-founder' : 'Kurucu ortak');
+        expect($content['stats']['role_value'])->toBe('Software & AI Developer');
         expect($profile)->toContain('AI-DLC', $locale === 'en' ? 'product architecture' : 'Ürün mimarisi')
             ->toContain($locale === 'en' ? 'microservice-based systems' : 'mikroservis tabanlı sistemler')
             ->not->toContain('Wingie Enuygun Group', 'Monafy', 'ADEM');
@@ -99,7 +99,7 @@ it('gives only the CV card its localized developer role without the founder titl
         $content = json_decode(file_get_contents(resource_path("content/portfolio.{$locale}.json")), true, flags: JSON_THROW_ON_ERROR);
         expect($card['role'][$locale])->toBe($content['cv']['role']);
         expect(mb_strtolower(json_encode($card, JSON_UNESCAPED_UNICODE)))->not->toContain('co-founder')->not->toContain('kurucu');
-        expect($spec['role'][$locale])->toContain($locale === 'en' ? 'Co-founder' : 'Kurucu ortak');
+        expect(mb_strtolower($spec['role'][$locale]))->not->toContain('co-founder')->not->toContain('kurucu');
     }
 });
 

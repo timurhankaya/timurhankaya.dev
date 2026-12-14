@@ -1,5 +1,5 @@
 {
-    "role": { "en": "Software & AI Developer · Co-founder", "tr": "Software & AI Developer · Kurucu ortak" },
+    "role": { "en": "Software & AI Developer", "tr": "Software & AI Developer" },
     "cards": [
         { "file": "og-basic", "kind": "name", "label": { "en": "Software & AI Developer", "tr": "Software & AI Developer" } },
         { "file": "og-home", "kind": "name", "label": { "en": "Software & AI Developer", "tr": "Software & AI Developer" } },

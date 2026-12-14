@@ -75,7 +75,7 @@ final class StructuredData
     }
 
     /**
-     * The company the person co-founded, linked back to them so engines join the two entities.
+     * Monafy, where the person builds the market data platform and ADEM.
      *
      * @return array<string, mixed>
      */
@@ -86,7 +86,6 @@ final class StructuredData
             '@id' => self::monafyId(),
             'name' => 'Monafy',
             'url' => self::MONAFY,
-            'founder' => ['@id' => self::personId()],
         ];
     }
 

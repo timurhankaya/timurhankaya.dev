@@ -1,12 +1,13 @@
 @php
     $seo = ['title' => __('brand.not_found_title'), 'description' => __('brand.not_found_body'), 'noindex' => true];
-    $links = [
+    $posts = \App\Models\Post::arePublic();
+    $links = array_filter([
         [__('portfolio.nav.home'), \App\Support\Seo::route('home')],
-        [__('brand.blog'), \App\Support\Seo::route('blog.index')],
-        [__('brand.case_type'), \App\Support\Seo::route('case-studies.index')],
+        $posts ? [__('brand.blog'), \App\Support\Seo::route('blog.index')] : null,
+        $posts ? [__('brand.case_type'), \App\Support\Seo::route('case-studies.index')] : null,
         [__('portfolio.nav.games'), \App\Support\Seo::route('games.index')],
         [__('portfolio.nav.contact'), \App\Support\Seo::route('contact')],
-    ];
+    ]);
 @endphp
 @extends('layouts.app')
 @section('title', __('brand.not_found_title'))

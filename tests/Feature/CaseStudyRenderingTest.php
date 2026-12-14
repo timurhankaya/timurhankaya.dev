@@ -23,7 +23,7 @@ it('describes the work in the sidebar when a role is given, and falls back to th
     $this->get('/tr/vaka-incelemeleri/role-story')->assertOk()->assertSee('<dd>Ürün tasarımı ve mühendislik</dd>', false);
 
     $plain = caseStudy(['slug' => 'plain-story', 'case_meta' => ['project_name' => 'Monafy', 'context' => 'founder', 'period' => '2025–']]);
-    expect($plain->caseRole('en'))->toBe('Co-founder')->and($plain->caseRole('tr'))->toBe('Kurucu ortak');
+    expect($plain->caseRole('en'))->toBe('Software & AI Developer')->and($plain->caseRole('tr'))->toBe('Software & AI Developer');
 });
 
 it('renders code blocks as a highlighted, numbered, copyable component', function () {
