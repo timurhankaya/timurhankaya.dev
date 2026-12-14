@@ -122,8 +122,8 @@
   "about": {
     "title": "About",
     "lead": "",
-    "p1": "I’ve been building production software for finance, insurance, e-commerce and SaaS since 2019: web applications, payment and third-party API integrations, and AI features inside real products.",
-    "p2": "I take products end to end, from architecture to production, and build them with AI coding agents. Repository-level instructions, independent reviews, automated tests and pre-release checks keep agent output production-ready on large codebases.",
+    "p1": "I’ve been building production software for finance, insurance, e-commerce and SaaS since 2019. I work on web applications, payment flows and third-party integrations, and I bring AI into the parts of a product people actually use.",
+    "p2": "I build products end to end, from architecture to release. I develop with AI coding agents and hold their output to production standards through clear instructions, code review and automated tests.",
     "interests": "Interests & Hobbies",
     "hobbies": [
       "Volleyball",

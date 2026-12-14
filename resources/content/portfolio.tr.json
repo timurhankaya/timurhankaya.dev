@@ -122,8 +122,8 @@
   "about": {
     "title": "Hakkımda",
     "lead": "",
-    "p1": "2019’dan bu yana finans, sigorta, e-ticaret ve SaaS alanlarında canlı ortamda çalışan yazılımlar geliştiriyorum: web uygulamaları, ödeme ve üçüncü taraf API entegrasyonları, ürünlerin içinde çalışan yapay zekâ özellikleri.",
-    "p2": "Ürünleri mimariden canlıya kadar baştan sona geliştiriyor, bunu yapay zekâ kodlama ajanlarıyla yapıyorum. Depo düzeyindeki talimatlar, bağımsız incelemeler, otomatik testler ve yayın öncesi kontroller, ajanların büyük kod tabanlarındaki çıktısını canlıya hazır tutuyor.",
+    "p1": "2019’dan bu yana finans, sigorta, e-ticaret ve SaaS alanlarında canlı ortamda çalışan ürünler geliştiriyorum. Web uygulamaları, ödeme akışları ve dış servis entegrasyonları üzerinde çalışıyor, yapay zekâyı ürünlerin gerçek kullanım senaryolarına dahil ediyorum.",
+    "p2": "Bir ürünü mimariden canlıya kadar uçtan uca geliştiririm. Geliştirmede yapay zekâ ajanlarıyla çalışır, ürettikleri kodu açık talimatlar, kod incelemesi ve otomatik testlerle canlıya uygun kaliteye getiririm.",
     "interests": "İlgi Alanları & Hobiler",
     "hobbies": [
       "Voleybol",
